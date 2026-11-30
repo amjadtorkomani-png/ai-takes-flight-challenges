@@ -1,7 +1,11 @@
 # AI TAKES FLIGHT — Interactive Challenges
 
-6 تحديات تفاعلية (3 فصول × تحديين) بأسلوب Brilliant، تُدمج مع موقع الفعالية.
-**المهام والتوزيع:** [docs/TASKS.md](docs/TASKS.md) · **المحتوى المرجعي:** [docs/reference](docs/reference/AI-Takes-Flight-Challenges__.pdf)
+6 تحديات تفاعلية (3 فصول × تحديين) بأسلوب Brilliant، تنلعب **كمسابقة مباشرة مثل كاهوت**: نفس السؤال على كل الجوالات بتايمر، نقاط حسب الصح والسرعة، وأدمن يتحكم من الشاشة الكبيرة.
+
+- **المهام والتوزيع:** [docs/TASKS.md](docs/TASKS.md) (ونسخة Word في نفس المجلد)
+- **تصميم اللعبة (المراحل، النقاط، البيانات، الأمان):** [docs/GAME.md](docs/GAME.md)
+- **المحتوى المرجعي:** [docs/reference](docs/reference/AI-Takes-Flight-Challenges__.pdf)
+- **الموقع:** https://ai-takes-flight-challenges.web.app
 
 ## التشغيل
 
@@ -11,56 +15,62 @@ cp .env.example .env.local     # VITE_API_MODE=mock للتطوير
 npm run dev                    # http://localhost:5173
 ```
 
-- الرئيسية: `/#/` · تحدي مباشر: `/#/c/3` (بدون اسم: `/#/c/3?dev` وقت التطوير) · متابعة المنظمين: `/#/overview`
-- من الجوال على نفس الشبكة: استخدم رابط **Network** اللي يطلع في الترمنال.
+| الرابط | الصفحة |
+|---|---|
+| `/#/` | دخول المتسابق بالاسم |
+| `/#/play` | شاشة المتسابق أثناء اللعبة |
+| `/#/admin` | الأدمن + الشاشة الكبيرة (على mock: أي إيميل وكلمة مرور) |
+| `/#/dev/c/1` … `/#/dev/c/6` | 🧪 معاينة تحدي للمطورين (تايمر + زر «كشف») — وقت التطوير فقط |
+
+**تجربة لعبة كاملة على mock:** افتح `/#/admin` في تبويب، و `/#/` في تبويبين أو ثلاثة (كل تبويب = متسابق) — يتزامنون.
+
+- من الجوال على نفس الشبكة: رابط **Network** اللي يطلع في الترمنال.
 - قبل أي PR: `npm run build` لازم ينجح.
 
 ## الهيكل
 
 ```
 src/
-  data/challenges.js        ← كل نصوص وأرقام التحديات (مصدر الحقيقة)
+  data/challenges.js        ← نصوص وأرقام التحديات + وقت كل سؤال (durationSec)
   challenges/
     index.js                ← سجل التحديات (لا تعدّله)
-    c1-overhead-bin/        ← 👤 مؤيد
-      Stage.jsx             ← المحاكاة — هنا تشتغل
-      Stage.module.css      ← أنماط التحدي (ما تتعارض مع غيره)
+    c1-overhead-bin/        ← 👤 مؤيد   (Stage.jsx + Stage.module.css)
     c2-who-opened-bin/      ← 👤 مؤيد
     c3-read-the-tag/        ← 👤 مؤيد
     c4-lost-bag-timer/      ← 👤 أحمد
     c5-who-erased-name/     ← 👤 أحمد
     c6-trust-the-chart/     ← 👤 أحمد
-  components/
-    ChallengeShell.jsx      ← ✅ القشرة المشتركة (جاهزة — أي تعديل يمر على مدير المشروع)
-    Options.jsx · Feedback.jsx · ProgressBar.jsx   ← ✅ جاهزة
+  components/               ← ✅ مشتركة (أي تعديل يمر على مدير المشروع)
+    ChallengeShell.jsx      ← قشرة التحدي بوضع المسابقة
+    Timer.jsx · Options.jsx · Feedback.jsx
+  pages/
+    Join.jsx                ← 👤 أحمد — دخول المتسابق
+    Play.jsx                ← 👤 مدير المشروع — شاشة اللعبة
+    Admin.jsx               ← 👤 غيداء — الأدمن والشاشة الكبيرة
+    DevPreview.jsx          ← ✅ معاينة المطورين
   lib/
     api/index.js            ← عقد الـ API (الفرونت يستورد من هنا فقط)
-    api/mock.js             ← نسخة وهمية (localStorage)
-    api/remote.js           ← 👤 غيداء — الربط الحقيقي
+    api/mock.js             ← ✅ لعبة وهمية كاملة (localStorage + تزامن التبويبات)
+    api/remote.js           ← 👤 غيداء — Firebase
+    scoring.js              ← ✅ حساب النقاط (مشترك)
     gsap.js                 ← تسجيل GSAP + plugins
-    session.js              ← المشارك الحالي
   styles/
-    tokens.css              ← 👤 رفال — الهوية (ألوان، خط، مسافات)
+    tokens.css              ← 👤 رفال — الهوية (أسماء ثابتة، قيم تتغيّر)
     base.css                ← 👤 رفال — الأنماط العامة
-  pages/
-    Hub.jsx                 ← 👤 أحمد — الرئيسية + تسجيل الاسم
-    ChallengePage.jsx       ← توصيل (جاهز)
-    Overview.jsx            ← 👤 غيداء — متابعة المنظمين
 ```
 
 ## كيف يشتغل التحدي
 
-> الريبو هيكل بس — كل ملف فاضي فيه الـ props اللي يستلمها وقائمة المطلوب (TODO) واسم المسؤول.
-
-القشرة (`ChallengeShell`) تعرض: شريط التقدم ← القصة ← **Stage** ← السؤال ← الخيارات ← الشرح ← التالي، وتحفظ الإجابة في القاعدة.
+القشرة (`ChallengeShell`) تعرض: رقم السؤال + التايمر ← القصة ← **Stage** ← السؤال ← الخيارات ← «تم استلام إجابتك» ← (بعد الكشف) الشرح والنقاط.
 **مطوّر التحدي يكتب الـ Stage بس.** يوصله:
 
 | prop | المعنى |
 |---|---|
 | `challenge` | التحدي كامل من `data.js` |
 | `data` | `challenge.data` — بيانات المحاكاة |
-| `answered` | `true` بعد الإجابة ← اقفل التفاعل واكشف الشرح البصري |
-| `selected` | id الخيار المختار |
+| `locked` | `true` لما ينقفل التفاعل (جاوب / خلص الوقت / انكشف) ← وقّف السحب والأزرار |
+| `revealed` | `true` بعد ما الأدمن يكشف الجواب ← اعرض الشرح البصري |
+| `selected` | id الخيار اللي اختاره المتسابق أو `null` |
 
 ### GSAP
 
@@ -71,16 +81,17 @@ import { gsap, useGSAP } from '../../lib/gsap';
 const root = useRef(null);
 useGSAP(() => {
   gsap.from('.bar', { scaleX: 0, stagger: 0.1 });   // selectors محصورة داخل root
-}, { scope: root, dependencies: [answered] });
+}, { scope: root, dependencies: [revealed] });
 
 // أنيميشن داخل event handler → لفّه بـ contextSafe
 const { contextSafe } = useGSAP({ scope: root });
 const onClick = contextSafe(() => gsap.to('.bin', { rotate: 10 }));
 ```
 
-## الربط مع الباك اند
+## الربط مع Firebase
 
-`VITE_API_MODE=mock` (افتراضي) يحفظ في المتصفح. لما تجهز `remote.js` نحوّل إلى `remote` — على جهازك في `.env.local`، وعلى الموقع المنشور في `.env.production` — بدون تعديل أي ملف في الفرونت.
+`VITE_API_MODE=mock` (افتراضي) = لعبة وهمية في المتصفح. لما يجهز `remote.js` نحوّل إلى `remote` — على جهازك في `.env.local`، وعلى الموقع المنشور في `.env.production` — بدون تعديل أي ملف في الفرونت.
+⚠️ mock يتزامن بين تبويبات نفس المتصفح بس، فاللعبة الحقيقية بجوالات الحضور تحتاج `remote`.
 
 ## النشر (Firebase Hosting) — مدير المشروع فقط
 
@@ -94,11 +105,10 @@ firebase deploy --only hosting
 ```
 
 الرابط: https://ai-takes-flight-challenges.web.app — إعدادات البناء من `.env.production`، والمشروع محدد في `.firebaserc`.
-للتجربة محلياً بنسخة البناء: `npm run build` ثم `npm run preview`.
 
 ## Git
 
 - `main` محمي — كل شي عبر Pull Request.
-- النشر يدوي ومن `main` فقط (مدير المشروع).
-- فرع لكل مهمة: `feat/c4-lost-bag-timer` ، `feat/backend-api` ، `design/tokens`
+- فرع لكل مهمة: `feat/c4-lost-bag-timer` ، `feat/join` ، `feat/admin` ، `feat/backend-api` ، `design/tokens`
 - لا ترفع `.env.local` ولا أي مفتاح سري.
+- النشر يدوي ومن `main` فقط (مدير المشروع).

@@ -1,27 +1,33 @@
 // ============================================================
-//  ✅ PL-02 (مشترك — أي تعديل يمر على مدير المشروع) — صندوق الشرح بعد الإجابة
-//  3 حالات: صح / غلط / محايد (تحدي 2: answer = null ← feedback.any)
+//  ✅ PL-02 (مشترك — أي تعديل يمر على مدير المشروع) — صندوق الشرح بعد كشف الجواب
+//  4 حالات: صح / غلط / ما جاوب / محايد (تحدي 2: answer = null ← feedback.any، بدون نقاط)
+//  Props: challenge، selected (أو null)، points (أو null لو لسا ما انحسبت)
 // ============================================================
 import { useRef } from 'react';
 import { gsap, useGSAP } from '../lib/gsap';
 import styles from './Feedback.module.css';
 
-export default function Feedback({ challenge, isCorrect, noRightAnswer }) {
+export default function Feedback({ challenge, selected, points }) {
   const box = useRef(null);
   useGSAP(() => gsap.from(box.current, { y: 12, opacity: 0, duration: 0.35, ease: 'power2.out' }), { scope: box });
 
-  const variant = noRightAnswer ? 'neutral' : isCorrect ? 'correct' : 'wrong';
-  const title = { neutral: 'الشرح', correct: 'صح ✓', wrong: 'مو بالضبط' }[variant];
-  const text = noRightAnswer ? challenge.feedback.any : isCorrect ? challenge.feedback.correct : challenge.feedback.wrong;
+  const noRightAnswer = challenge.answer === null;
+  const variant = noRightAnswer ? 'neutral' : selected === null ? 'missed' : selected === challenge.answer ? 'correct' : 'wrong';
+  const title = { neutral: 'الشرح', missed: 'ما جاوبت ⌛', correct: 'صح ✓', wrong: 'مو بالضبط' }[variant];
+  const text = noRightAnswer ? challenge.feedback.any : variant === 'correct' ? challenge.feedback.correct : challenge.feedback.wrong;
 
   return (
     <div ref={box} className={`${styles.box} ${styles[variant]}`} role="status" aria-live="polite">
-      <p className={styles.title}>{title}</p>
+      <p className={styles.title}>
+        {title}
+        {!noRightAnswer && points !== null && <span className={styles.points}>+{points} نقطة</span>}
+      </p>
       <p>
         <strong>الجواب: </strong>
         {challenge.answerText}
       </p>
       <p>{text}</p>
+      {noRightAnswer && <p className={styles.note}>هذا السؤال للنقاش — بدون نقاط</p>}
     </div>
   );
 }

@@ -1,29 +1,4 @@
-/* أنماط القشرة — كل الألوان من tokens.css (رفال). القيمة بعد الفاصلة احتياطية لين تنعرّف. */
-.page {
-  min-height: 100dvh;
-  padding: 24px 16px 32px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  background: var(--color-bg, #f6f7f9);
-  color: var(--color-ink, #111827);
-  line-height: 1.7;
-}
-
-.topbar {
-  width: 100%;
-  max-width: 440px;
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.9rem;
-  color: var(--color-ink-soft, #4b5563);
-}
-.topbar a {
-  color: var(--color-brand, #0b7a3e);
-  text-decoration: none;
-}
-
+/* أنماط القشرة — كل الألوان من tokens.css. القيمة بعد الفاصلة احتياطية. */
 .card {
   width: 100%;
   max-width: 440px;
@@ -31,13 +6,29 @@
   border: 1px solid var(--color-line, #d1d5db);
   border-radius: 14px;
   padding: 16px;
+  line-height: 1.7;
+  color: var(--color-ink, #111827);
 }
 
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 8px;
+  font-size: 0.85rem;
+}
+.count {
+  font-weight: 700;
+  color: var(--color-ink-soft, #4b5563);
+}
 .eyebrow {
-  margin: 0 0 4px;
-  font-size: 0.8rem;
   font-weight: 700;
   color: var(--color-brand, #0b7a3e);
+}
+
+.title {
+  font-size: 1.1rem;
+  margin: 0 0 4px;
 }
 .prompt {
   margin: 0 0 16px;
@@ -50,14 +41,11 @@
   margin: 16px 0 12px;
 }
 
-.next {
-  display: block;
-  margin-top: 16px;
-  padding: 12px;
-  border-radius: 999px;
-  background: var(--color-ink, #111827);
-  color: #fff;
+.status {
+  margin: 16px 0 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--color-neutral-bg, #f1f5f9);
   text-align: center;
-  font-weight: 700;
-  text-decoration: none;
+  font-weight: 500;
 }

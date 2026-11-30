@@ -65,3 +65,9 @@
 .dimmed {
   opacity: 0.45;
 }
+/* وقت السؤال: اختياري (بدون كشف الصح) */
+.chosen {
+  background: var(--color-ink, #111827);
+  border-color: var(--color-ink, #111827);
+  color: #fff;
+}

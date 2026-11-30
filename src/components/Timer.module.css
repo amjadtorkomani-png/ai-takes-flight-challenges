@@ -1,0 +1,40 @@
+.timer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.num {
+  display: inline-block;
+  min-width: 2ch;
+  font-weight: 700;
+  font-size: 1.4rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-ink, #111827);
+}
+.track {
+  flex: 1;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--color-line, #d1d5db);
+  overflow: hidden;
+}
+.fill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-brand, #0b7a3e);
+  transition: width 0.2s linear;
+}
+.urgent .num {
+  color: var(--color-wrong, #d64933);
+}
+.urgent .fill {
+  background: var(--color-wrong, #d64933);
+}
+.lg .num {
+  font-size: 3rem;
+}
+.lg .track {
+  height: 14px;
+}

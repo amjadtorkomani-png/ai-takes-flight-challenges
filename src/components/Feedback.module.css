@@ -9,13 +9,23 @@
   margin: 0 0 4px;
 }
 .title {
+  display: flex;
+  justify-content: space-between;
   font-weight: 700;
+}
+.points {
+  font-variant-numeric: tabular-nums;
+}
+.note {
+  font-size: 0.85rem;
+  color: var(--color-ink-soft, #4b5563);
 }
 .correct {
   background: var(--color-correct-bg, #e8f3ec);
   border-color: var(--color-correct, #0b7a3e);
 }
-.wrong {
+.wrong,
+.missed {
   background: var(--color-wrong-bg, #fdecea);
   border-color: var(--color-wrong, #d64933);
 }

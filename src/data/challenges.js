@@ -28,11 +28,13 @@ export const CHAPTERS = [
  *  feedback    { correct, wrong } أو { any } لما answer = null
  *  data        بيانات خاصة بالمحاكاة (يستخدمها Stage.jsx)
  *  reference   رابط الدرس المرجعي في Brilliant
+ *  durationSec وقت السؤال بالثواني في المسابقة (30 افتراضي، تحدي 1 = 45 لأن فيه سحب)
  */
 export const CHALLENGES = [
   // ───────────────────────── Chapter 02 ─────────────────────────
   {
     id: 1,
+    durationSec: 45,
     slug: 'c1-overhead-bin',
     chapter: 'ch02',
     owner: 'مؤيد البحري',
@@ -68,6 +70,7 @@ export const CHALLENGES = [
   },
   {
     id: 2,
+    durationSec: 30,
     slug: 'c2-who-opened-bin',
     chapter: 'ch02',
     owner: 'مؤيد البحري',
@@ -98,6 +101,7 @@ export const CHALLENGES = [
   // ───────────────────────── Chapter 03 ─────────────────────────
   {
     id: 3,
+    durationSec: 30,
     slug: 'c3-read-the-tag',
     chapter: 'ch03',
     owner: 'مؤيد البحري',
@@ -135,6 +139,7 @@ export const CHALLENGES = [
   },
   {
     id: 4,
+    durationSec: 30,
     slug: 'c4-lost-bag-timer',
     chapter: 'ch03',
     owner: 'أحمد باحاذق',
@@ -171,6 +176,7 @@ export const CHALLENGES = [
   // ───────────────────────── Chapter 04 ─────────────────────────
   {
     id: 5,
+    durationSec: 30,
     slug: 'c5-who-erased-name',
     chapter: 'ch04',
     owner: 'أحمد باحاذق',
@@ -203,6 +209,7 @@ export const CHALLENGES = [
   },
   {
     id: 6,
+    durationSec: 30,
     slug: 'c6-trust-the-chart',
     chapter: 'ch04',
     owner: 'أحمد باحاذق',
@@ -243,4 +250,5 @@ export const CHALLENGES = [
 ];
 
 export const getChallenge = (id) => CHALLENGES.find((c) => c.id === Number(id));
+export const DEFAULT_DURATION_SEC = 30;
 export const getChapter = (id) => CHAPTERS.find((c) => c.id === id);
