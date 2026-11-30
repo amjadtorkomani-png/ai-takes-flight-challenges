@@ -31,8 +31,8 @@ src/
     c5-who-erased-name/     ← 👤 أحمد
     c6-trust-the-chart/     ← 👤 أحمد
   components/
-    ChallengeShell.jsx      ← 👤 أمجد — القشرة المشتركة
-    Options.jsx · Feedback.jsx · ProgressBar.jsx   ← 👤 أمجد
+    ChallengeShell.jsx      ← ✅ القشرة المشتركة (جاهزة — أي تعديل يمر على مدير المشروع)
+    Options.jsx · Feedback.jsx · ProgressBar.jsx   ← ✅ جاهزة
   lib/
     api/index.js            ← عقد الـ API (الفرونت يستورد من هنا فقط)
     api/mock.js             ← نسخة وهمية (localStorage)

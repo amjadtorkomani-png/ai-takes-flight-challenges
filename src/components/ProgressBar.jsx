@@ -1,4 +1,4 @@
-// 👤 أمجد (PL-02) — شريط التقدم أعلى التحدي. value من 0 إلى 1
+// ✅ PL-02 (مشترك — أي تعديل يمر على مدير المشروع) — شريط التقدم أعلى التحدي. value من 0 إلى 1
 import { useRef } from 'react';
 import { gsap, useGSAP } from '../lib/gsap';
 
