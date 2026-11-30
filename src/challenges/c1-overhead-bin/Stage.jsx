@@ -1,33 +1,196 @@
-// ============================================================
-//  👤 أحمد — c1-overhead-bin
-//  التصميم المرجعي: docs/reference/AI-Takes-Flight-Challenges__.pdf (صفحة 2)
-//  المحتوى (النصوص والأرقام): src/data/challenges.js — لا تكتب نصوص هنا
-//
-//  Props (من ChallengeShell):
-//    challenge  التحدي كامل
-//    data       challenge.data — بيانات المحاكاة
-//    locked     true لما ينقفل التفاعل (جاوب، أو خلص الوقت، أو انكشف الجواب) ← وقّف السحب/الأزرار
-//    revealed   true بعد ما الأدمن يكشف الجواب ← اعرض الشرح البصري (مثل كشف نقطة أسبوع 5)
-//    selected   id الخيار اللي اختاره المتسابق أو null
-//
-//  ⏱️ وضع المسابقة: عند المتسابق durationSec ثانية بس (data.js) — خلّ المحاكاة سريعة وواضحة.
-//  للتجربة: npm run dev ثم افتح /#/dev/c/<رقم التحدي> (فيها أزرار تبدّل بين السؤال والكشف)
-//
-//  المطلوب:
-//   - 3 كبائن (29، 27، 24) كل وحدة 8 خانات — من data.bins
-//   - كل شنطة تاخذ size خانات وبلونها
-//   - سحب وإفلات داخل نفس الكبينة (Draggable من lib/gsap) مع snap للخانات
-//   - شنطتك (خانتين) تدخل لما تتوفر خانتين متتاليتين
-//   - علامة «كرسيك هنا» على صف 29
-//   - locked = true ← اقفل السحب
-//
-//  GSAP: import { gsap, useGSAP } from '../../lib/gsap'  ← useGSAP مع scope: root
-// ============================================================
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
+import { Draggable, gsap, useGSAP } from '../../lib/gsap';
 import styles from './Stage.module.css';
 
-export default function Stage({ challenge, data, locked, revealed, selected }) {
-  const root = useRef(null);
+function unpack(bin) {
+  let start = 0;
+  return bin.bags.flatMap((bag) => {
+    const slot = start;
+    start += bag?.size ?? 1;
+    return bag ? [{ ...bag, slot }] : [];
+  });
+}
 
-  return <div ref={root} className={styles.stage}>{/* TODO */}</div>;
+// Bags slide in order: neither the pointer nor the arrow keys can jump a neighbour.
+function limits(bags, i, slots) {
+  const prev = bags[i - 1];
+  return {
+    min: prev ? prev.slot + prev.size : 0,
+    max: (bags[i + 1]?.slot ?? slots) - bags[i].size,
+  };
+}
+
+function slotStyle(slot, size, slots) {
+  return { left: `${100 * slot / slots}%`, width: `${100 * size / slots}%` };
+}
+
+function Suitcase({ personal = false }) {
+  return (
+    <span aria-hidden="true" className={`${styles.case} ${personal ? styles.personal : ''}`}>
+      <span className={styles.handle} />
+      {personal && <span className={styles.tag} />}
+    </span>
+  );
+}
+
+function Bin({ bin, label, seat, bagSize, frozen, placed, revealedRow, onPlace }) {
+  const track = useRef(null);
+  const [bags, setBags] = useState(() => unpack(bin));
+  const { slots, row } = bin;
+
+  function move(index, step) {
+    if (frozen || step === 0) return;
+    setBags((current) => {
+      const { min, max } = limits(current, index, slots);
+      const slot = Math.max(min, Math.min(max, current[index].slot + step));
+      if (slot === current[index].slot) return current;
+      return current.map((bag, i) => i === index ? { ...bag, slot } : bag);
+    });
+  }
+
+  useGSAP(() => {
+    if (frozen) return;
+    let active = true;
+    const drags = [];
+    for (const node of track.current.querySelectorAll('[data-bag-index]')) {
+      const i = Number(node.dataset.bagIndex);
+      const { min, max } = limits(bags, i, slots);
+      if (min === max) continue;
+      let cellWidth;
+      const [drag] = Draggable.create(node, {
+        type: 'x',
+        dragClickables: true,
+        edgeResistance: 1,
+        zIndexBoost: false,
+        onPressInit() {
+          cellWidth = track.current.getBoundingClientRect().width / slots;
+          this.applyBounds({
+            minX: (min - bags[i].slot) * cellWidth,
+            maxX: (max - bags[i].slot) * cellWidth,
+          });
+        },
+        onDragEnd() {
+          if (!active) return;
+          const step = Math.round(this.x / cellWidth);
+          gsap.set(node, { x: 0 });
+          move(i, step);
+        },
+      });
+      drags.push(drag);
+    }
+    return () => {
+      active = false;
+      drags.forEach((drag) => {
+        drag.kill();
+        gsap.set(drag.target, { x: 0 });
+      });
+    };
+  }, { scope: track, dependencies: [bags, frozen, slots], revertOnUpdate: true });
+
+  const free = Array.from({ length: slots }, (_, slot) =>
+    !bags.some((b) => b.slot <= slot && slot < b.slot + b.size));
+  const fitsAt = free.findIndex((empty, start) => empty && start + bagSize <= slots
+    && free.slice(start, start + bagSize).every(Boolean));
+
+  return (
+    <div className={styles.bin} role="group" aria-label={label} data-revealed={revealedRow || undefined}>
+      <div className={styles.rowLabel}>
+        <strong>{label}</strong>
+        {seat && <span className={styles.seat}>كرسيك هنا</span>}
+      </div>
+      <div className={styles.rack}>
+        <div ref={track} className={styles.track} dir="ltr" style={{ '--slots': slots }}>
+          {free.map((_, i) => <span key={i} aria-hidden="true" className={styles.cell} />)}
+          {bags.map((bag, i) => {
+            const { min, max } = limits(bags, i, slots);
+            return (
+              <button type="button" key={i} data-bag-index={i}
+                className={styles.piece} disabled={frozen || min === max}
+                style={{ ...slotStyle(bag.slot, bag.size, slots), '--case-color': `var(--bag-${bag.color})` }}
+                aria-label={`شنطة ${i + 1}، ${label}، الخانة ${bag.slot + 1}`}
+                aria-keyshortcuts="ArrowLeft ArrowRight"
+                onKeyDown={(event) => {
+                  if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+                  event.preventDefault();
+                  move(i, event.key === 'ArrowRight' ? 1 : -1);
+                }}>
+                <Suitcase />
+              </button>
+            );
+          })}
+          {fitsAt >= 0 && !frozen &&
+            <button type="button" className={styles.gap} style={slotStyle(fitsAt, bagSize, slots)}
+              data-drop-row={row} data-drop-slot={fitsAt} aria-label={`ضع شنطتك في ${label}`}
+              onClick={() => onPlace(row, fitsAt)}>ضعها هنا</button>}
+          {placed && <span className={styles.stowed} style={slotStyle(placed.slot, bagSize, slots)}
+            role="img" aria-label="شنطتك"><Suitcase personal /></span>}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default function Stage({ challenge, data, locked, revealed }) {
+  const root = useRef(null);
+  const personalBag = useRef(null);
+  const [placed, setPlaced] = useState(null);
+  const [missed, setMissed] = useState(false);
+  const rowLabel = (row) => challenge.options.find((o) => o.id === `r${row}`).label;
+  const frozen = locked || placed !== null;
+
+  function place(row, slot) {
+    if (!frozen) setPlaced({ row, slot });
+  }
+
+  useGSAP((context, contextSafe) => {
+    if (frozen) return;
+    const node = personalBag.current;
+    let active = true;
+    const [drag] = Draggable.create(node, {
+      type: 'x,y',
+      dragClickables: true,
+      zIndexBoost: false,
+      onPressInit() { gsap.killTweensOf(node); },
+      onDragEnd: contextSafe(function () {
+        if (!active) return;
+        const rect = node.getBoundingClientRect();
+        const x = rect.left + rect.width / 2;
+        const y = rect.top + rect.height / 2;
+        const target = [...root.current.querySelectorAll('[data-drop-row]')].find((el) => {
+          const box = el.getBoundingClientRect();
+          const contains = (px, py) => px >= box.left && px <= box.right && py >= box.top && py <= box.bottom;
+          return contains(x, y) || contains(drag.pointerX - window.scrollX, drag.pointerY - window.scrollY);
+        });
+        if (target) {
+          place(Number(target.dataset.dropRow), Number(target.dataset.dropSlot));
+        } else {
+          gsap.to(node, { x: 0, y: 0, duration: 0.16, overwrite: true });
+          setMissed(true);
+        }
+      }),
+    });
+    return () => {
+      active = false;
+      drag.kill();
+      gsap.set(node, { x: 0, y: 0 });
+    };
+  }, { scope: root, dependencies: [frozen], revertOnUpdate: true });
+
+  return (
+    <div ref={root} className={styles.stage}>
+      {data.bins.map((bin) => <Bin key={bin.row} bin={bin} label={rowLabel(bin.row)}
+        seat={data.seatRow === bin.row} bagSize={data.myBagSize} frozen={frozen}
+        placed={placed?.row === bin.row ? placed : null}
+        revealedRow={revealed && challenge.answer === `r${bin.row}`} onPlace={place} />)}
+      <div className={styles.dock} aria-live="polite">
+        {!placed && <span ref={personalBag} role="img" aria-label="شنطتك"
+          className={styles.travellerBag} data-frozen={locked || undefined}><Suitcase personal /></span>}
+        <div>
+          <strong>{placed ? `دخلت شنطتك في ${rowLabel(placed.row)}` : 'شنطتك'}</strong>
+          <small>{placed ? (locked ? null : 'اختَر إجابتك من الخيارات.') : missed
+            ? 'تحتاج خانتين فاضيتين جنب بعض.' : 'تحتاج خانتين جنب بعض.'}</small>
+        </div>
+      </div>
+    </div>
+  );
 }
