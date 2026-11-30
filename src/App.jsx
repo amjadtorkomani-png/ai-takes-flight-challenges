@@ -5,9 +5,9 @@ import Admin from './pages/Admin.jsx';
 import DevPreview from './pages/DevPreview.jsx';
 
 // HashRouter (#/play) عشان الموقع يشتغل تحت أي مسار في موقع الفعالية أو داخل iframe بدون إعدادات سيرفر.
-//   /#/          دخول المتسابق بالاسم      (مؤيد — FE-07)
-//   /#/play      شاشة المتسابق أثناء اللعبة (مؤيد — FE-08)
-//   /#/admin     الأدمن + الشاشة الكبيرة   (مؤيد — FE-08)
+//   /#/          دخول المتسابق بالاسم      (مؤيد — FE-01)
+//   /#/play      شاشة المتسابق أثناء اللعبة (مؤيد — FE-02)
+//   /#/admin     الأدمن + الشاشة الكبيرة   (مؤيد — FE-02)
 //   /#/dev/c/:id معاينة تحدي للمطورين (npm run dev فقط)
 export default function App() {
   return (
