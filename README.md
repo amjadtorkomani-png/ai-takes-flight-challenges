@@ -4,6 +4,7 @@
 
 - **المهام والتوزيع:** [docs/TASKS.md](docs/TASKS.md) (ونسخة Word في نفس المجلد)
 - **تصميم اللعبة (المراحل، النقاط، البيانات، الأمان):** [docs/GAME.md](docs/GAME.md)
+- **مواصفات الشاشات (الدخول، اللعبة، الأدمن):** [docs/SCREENS.md](docs/SCREENS.md)
 - **المحتوى المرجعي:** [docs/reference](docs/reference/AI-Takes-Flight-Challenges__.pdf)
 - **الموقع:** https://ai-takes-flight-challenges.web.app
 
