@@ -1,5 +1,5 @@
 // ============================================================
-//  👤 مؤيد — c1-overhead-bin
+//  👤 أحمد — c1-overhead-bin
 //  التصميم المرجعي: docs/reference/AI-Takes-Flight-Challenges__.pdf (صفحة 2)
 //  المحتوى (النصوص والأرقام): src/data/challenges.js — لا تكتب نصوص هنا
 //

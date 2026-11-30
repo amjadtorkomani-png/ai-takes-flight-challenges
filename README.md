@@ -35,7 +35,7 @@ src/
   data/challenges.js        ← نصوص وأرقام التحديات + وقت كل سؤال (durationSec)
   challenges/
     index.js                ← سجل التحديات (لا تعدّله)
-    c1-overhead-bin/        ← 👤 مؤيد   (Stage.jsx + Stage.module.css)
+    c1-overhead-bin/        ← 👤 أحمد   (Stage.jsx + Stage.module.css)
     c2-who-opened-bin/      ← 👤 مؤيد
     c3-read-the-tag/        ← 👤 مؤيد
     c4-lost-bag-timer/      ← 👤 أحمد
@@ -45,9 +45,9 @@ src/
     ChallengeShell.jsx      ← قشرة التحدي بوضع المسابقة
     Timer.jsx · Options.jsx · Feedback.jsx
   pages/
-    Join.jsx                ← 👤 أحمد — دخول المتسابق
-    Play.jsx                ← 👤 مدير المشروع — شاشة اللعبة
-    Admin.jsx               ← 👤 غيداء — الأدمن والشاشة الكبيرة
+    Join.jsx                ← 👤 مؤيد — دخول المتسابق
+    Play.jsx                ← 👤 مؤيد — شاشة اللعبة
+    Admin.jsx               ← 👤 مؤيد — الأدمن والشاشة الكبيرة
     DevPreview.jsx          ← ✅ معاينة المطورين
   lib/
     api/index.js            ← عقد الـ API (الفرونت يستورد من هنا فقط)

@@ -37,7 +37,7 @@ export const CHALLENGES = [
     durationSec: 45,
     slug: 'c1-overhead-bin',
     chapter: 'ch02',
-    owner: 'مؤيد البحري',
+    owner: 'أحمد باحاذق',
     title: 'دبّر مكان لشنطتك',
     limit: 'الحد المكاني',
     slide: 11,
