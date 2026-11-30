@@ -1,5 +1,19 @@
-/* أنماط c5-who-erased-name — CSS Modules: أسماء الكلاسات هنا ما تتعارض مع باقي التحديات.
-   الألوان من src/styles/tokens.css فقط (قسم «تحدي 5»): --terminal-bg ، --terminal-ink ، --color-correct ، --color-wrong
-   مثال:  background: var(--color-surface);   ← لا تكتب #hex هنا */
-.stage {
+.file {
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--terminal-bg);
+  color: var(--terminal-ink);
 }
+.title { display: block; padding-bottom: 8px; border-bottom: 1px solid color-mix(in srgb, var(--terminal-ink) 25%, transparent); }
+.rows { display: grid; gap: 6px; padding: 0; margin: 12px 0 16px; list-style: none; }
+.rows li { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.kept { color: color-mix(in srgb, var(--color-correct) 40%, var(--terminal-ink)); }
+.gone { color: color-mix(in srgb, var(--color-wrong) 58%, var(--terminal-ink)); }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.actions button {
+  min-height: 44px; padding: 4px 16px; border-radius: 24px; border: 1px solid var(--terminal-ink);
+  background: var(--terminal-ink); color: var(--terminal-bg); font: inherit; cursor: pointer;
+}
+.actions button + button { color: var(--terminal-ink); background: transparent; }
+.actions button:disabled { opacity: .55; cursor: default; }
+.actions button:focus-visible { outline: 2px solid var(--terminal-ink); outline-offset: 3px; }
