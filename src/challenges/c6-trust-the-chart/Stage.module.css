@@ -1,5 +1,13 @@
-/* أنماط c6-trust-the-chart — CSS Modules: أسماء الكلاسات هنا ما تتعارض مع باقي التحديات.
-   الألوان من src/styles/tokens.css فقط (قسم «تحدي 6»): --chart-point ، --chart-grid ، --chart-highlight
-   مثال:  background: var(--color-surface);   ← لا تكتب #hex هنا */
-.stage {
-}
+.stage { font-variant-numeric: tabular-nums; }
+.stage svg { display: block; width: 100%; height: auto; }
+.stage text { fill: var(--color-ink-soft); font: 11px var(--font-body); }
+.grid { stroke: var(--chart-grid); }
+.axis { fill: none; stroke: var(--color-ink-soft); stroke-width: 1.2; }
+.point { fill: var(--chart-point); }
+.corrected { fill: var(--chart-highlight); }
+.audit { margin-top: 10px; padding: 12px; border: 1px solid var(--color-line); border-radius: 10px; }
+.audit table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.audit caption { text-align: start; font-weight: 700; }
+.audit th, .audit td { text-align: start; padding: 3px 5px; border-bottom: 1px solid var(--chart-grid); }
+.audit p { margin: 8px 0 0; }
+.audit bdi { direction: ltr; display: inline-block; }
