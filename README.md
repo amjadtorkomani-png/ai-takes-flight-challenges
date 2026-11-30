@@ -80,16 +80,25 @@ const onClick = contextSafe(() => gsap.to('.bin', { rotate: 10 }));
 
 ## الربط مع الباك اند
 
-`VITE_API_MODE=mock` (افتراضي) يحفظ في المتصفح. لما تجهز `remote.js` نحوّل إلى `remote` — على جهازك في `.env.local`، وعلى الموقع المنشور في `apphosting.yaml` — بدون تعديل أي ملف في الفرونت.
+`VITE_API_MODE=mock` (افتراضي) يحفظ في المتصفح. لما تجهز `remote.js` نحوّل إلى `remote` — على جهازك في `.env.local`، وعلى الموقع المنشور في `.env.production` — بدون تعديل أي ملف في الفرونت.
 
-## النشر (Firebase App Hosting)
+## النشر (Firebase Hosting) — مدير المشروع فقط
 
-تلقائي: كل دمج في `main` ← App Hosting يشغّل `npm run build` ثم `npm start` (`server.js` يعرض مجلد `dist`).
-المتغيرات في `apphosting.yaml` (وقت البناء). للتجربة محلياً: `npm run build` ثم `npm start` ← http://localhost:8080
+من فرع `main` بعد الدمج:
+
+```bash
+npm install -g firebase-tools   # مرة وحدة
+firebase login                  # مرة وحدة
+npm run build
+firebase deploy --only hosting
+```
+
+الرابط: https://ai-takes-flight-challenges.web.app — إعدادات البناء من `.env.production`، والمشروع محدد في `.firebaserc`.
+للتجربة محلياً بنسخة البناء: `npm run build` ثم `npm run preview`.
 
 ## Git
 
 - `main` محمي — كل شي عبر Pull Request.
-- ⚠️ أي دمج في `main` ينشر للحضور تلقائياً.
+- النشر يدوي ومن `main` فقط (مدير المشروع).
 - فرع لكل مهمة: `feat/c4-lost-bag-timer` ، `feat/backend-api` ، `design/tokens`
 - لا ترفع `.env.local` ولا أي مفتاح سري.

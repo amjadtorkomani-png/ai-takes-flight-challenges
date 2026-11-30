@@ -70,15 +70,15 @@
 *معيار الإنجاز:* أي تحدي يتحقق من الإجابة ويعرض الشرح ويسجّل في الـ API، وتحدي 2 (`answer: null`) يعرض نفس الشرح للخيارين.
 
 **PL-03 | Repo & Development Management | P0**
-إنشاء الريبو على GitHub وإضافة الأعضاء، حماية `main`، إنشاء مشروع Firebase (Firestore + App Hosting مربوط بالريبو على فرع `main`) وإضافة غيداء، مراجعة الـ Pull Requests، حل التعارضات، ومتابعة نقاط الدمج.
+إنشاء الريبو على GitHub وإضافة الأعضاء، حماية `main`، إنشاء مشروع Firebase (Firestore + Hosting) وإضافة غيداء، مراجعة الـ Pull Requests، حل التعارضات، ومتابعة نقاط الدمج.
 *معيار الإنجاز:* كل الأعضاء عندهم صلاحية على الريبو، غيداء عضو في مشروع Firebase، وكل تغيير يدخل `main` عبر PR مراجَع.
 
 **PL-04 | Event Site Integration | P0**
-التنسيق مع فريق منصة إدارة الورشة على طريقة الدمج (مسار فرعي `/challenges` أو iframe أو رابط من الموقع)، والاستضافة (Firebase App Hosting — النشر تلقائي مع كل دمج في `main`). أول نشر يصير مبكراً للتأكد إن App Hosting يبني المشروع ويفتح الصفحة (البديل الجاهز: Firebase Hosting العادي عبر `firebase.json`).
+التنسيق مع فريق منصة إدارة الورشة على طريقة الدمج (مسار فرعي `/challenges` أو iframe أو رابط من الموقع)، والاستضافة على Firebase Hosting (الخطة المجانية). أول نشر يصير مبكراً للتأكد من الرابط: `npm run build` ثم `firebase deploy --only hosting` ← https://ai-takes-flight-challenges.web.app
 *معيار الإنجاز:* قرار مكتوب بطريقة الدمج قبل الساعة 4:00، ورابط تجريبي شغّال.
 
 **PL-05 | Final Integration & Deployment | P0**
-دمج كل الفروع، تغيير `VITE_API_MODE` من `mock` إلى `remote` في `apphosting.yaml` ودمجه في `main` (النشر تلقائي)، وتجربة الدورة الكاملة من جوال على الرابط المنشور.
+دمج كل الفروع، تغيير `VITE_API_MODE` من `mock` إلى `remote` في `.env.production`، ثم `npm run build` و `firebase deploy --only hosting`، وتجربة الدورة الكاملة من جوال على الرابط المنشور.
 *معيار الإنجاز:* مشارك يسجل اسمه ويحل 6 تحديات ويظهر في `/#/overview` على الرابط النهائي.
 
 ---
@@ -139,7 +139,7 @@
 *معيار الإنجاز:* المجموعتين موجودة، ومحاولة تسجيل نفس التحدي مرتين لنفس المشارك ما تسوي مستند ثاني.
 
 **BE-02 | API Integration (`remote.js`) | P0**
-تثبيت `firebase` (`npm install firebase`) وكتابة الدوال الخمس في `src/lib/api/remote.js` **بنفس أشكال البيانات بالضبط** اللي في `index.js` (وشوفي `mock.js` كمثال شغّال). مفاتيح Firebase جاهزة: على جهازك في `.env.example` (انسخيه إلى `.env.local`)، وعلى الموقع المنشور في `apphosting.yaml`:
+تثبيت `firebase` (`npm install firebase`) وكتابة الدوال الخمس في `src/lib/api/remote.js` **بنفس أشكال البيانات بالضبط** اللي في `index.js` (وشوفي `mock.js` كمثال شغّال). مفاتيح Firebase جاهزة: على جهازك في `.env.example` (انسخيه إلى `.env.local`)، وعلى الموقع المنشور في `.env.production`:
 `registerParticipant(name)` ، `recordCompletion({...})` ، `getCompletions(participantId)` ، `getOverview()` ، `subscribeOverview(callback)` (مباشر بـ `onSnapshot`)
 *معيار الإنجاز:* بعد `VITE_API_MODE=remote` في `.env.local`: تسجيل الاسم ← حل تحدي ← يظهر ✓ في الرئيسية وفي `/#/overview`، بدون أي تعديل في ملفات الفرونت.
 > سلّمي نسخة أولية الساعة 4:00 حتى لو ناقصة، عشان نختبر الربط بدري.
@@ -194,7 +194,7 @@
 ## ضوابط الدمج والتسليم
 
 - `main` محمي: الدمج عبر Pull Request فقط بعد مراجعة مدير المشروع.
-- ⚠️ **أي دمج في `main` ينشر للحضور تلقائياً (App Hosting)** — لا يندمج شي ما ينبني أو ما انختبر.
+- النشر على الموقع يدوي ومن `main` فقط، ويسويه مدير المشروع (`firebase deploy`) — ما أحد ينشر من فرعه.
 - فرع لكل تحدي/مهمة: `feat/c1-overhead-bin` ، `feat/backend-api` ، `design/tokens` … إلخ.
 - PRs صغيرة ومتكررة — لا تنتظر لين تخلص الثلاث تحديات.
 - قبل الـ PR: `git pull origin main` ثم `npm run build` لازم ينجح.
