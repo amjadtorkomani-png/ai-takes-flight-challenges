@@ -44,6 +44,15 @@ export const api = {
    * @returns {Promise<Array<{ id: string, name: string, completed: number, correct: number, challengeIds: number[] }>>}
    */
   getOverview: () => impl.getOverview(),
+
+  /**
+   * نفس getOverview بس مباشر: يستدعي callback كل ما تتغيّر البيانات.
+   * في Firestore: onSnapshot (يقرأ مرة، وبعدها التغييرات بس — يوفّر حد القراءات المجاني).
+   * @param {(rows: Awaited<ReturnType<typeof api.getOverview>>) => void} callback
+   * @param {(err: Error) => void} [onError]
+   * @returns {() => void} دالة لإيقاف الاشتراك (استدعِها عند الخروج من الصفحة)
+   */
+  subscribeOverview: (callback, onError) => impl.subscribeOverview(callback, onError),
 };
 
 export const API_MODE = MODE;

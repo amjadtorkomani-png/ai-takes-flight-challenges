@@ -43,6 +43,21 @@ export async function getCompletions(participantId) {
   return load().completions.filter((c) => c.participantId === participantId);
 }
 
+// النسخة الوهمية تحاكي onSnapshot بإعادة القراءة كل 3 ثواني (محلي ومجاني)
+export function subscribeOverview(callback, onError) {
+  let stopped = false;
+  const tick = () =>
+    getOverview()
+      .then((rows) => !stopped && callback(rows))
+      .catch((err) => onError?.(err));
+  tick();
+  const t = setInterval(tick, 3000);
+  return () => {
+    stopped = true;
+    clearInterval(t);
+  };
+}
+
 export async function getOverview() {
   await delay();
   const db = load();

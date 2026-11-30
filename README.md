@@ -80,10 +80,16 @@ const onClick = contextSafe(() => gsap.to('.bin', { rotate: 10 }));
 
 ## الربط مع الباك اند
 
-`VITE_API_MODE=mock` (افتراضي) يحفظ في المتصفح. لما تجهز `remote.js` نحوّل إلى `remote` في `.env.local` / إعدادات الاستضافة — بدون تعديل أي ملف في الفرونت.
+`VITE_API_MODE=mock` (افتراضي) يحفظ في المتصفح. لما تجهز `remote.js` نحوّل إلى `remote` — على جهازك في `.env.local`، وعلى الموقع المنشور في `apphosting.yaml` — بدون تعديل أي ملف في الفرونت.
+
+## النشر (Firebase App Hosting)
+
+تلقائي: كل دمج في `main` ← App Hosting يشغّل `npm run build` ثم `npm start` (`server.js` يعرض مجلد `dist`).
+المتغيرات في `apphosting.yaml` (وقت البناء). للتجربة محلياً: `npm run build` ثم `npm start` ← http://localhost:8080
 
 ## Git
 
 - `main` محمي — كل شي عبر Pull Request.
+- ⚠️ أي دمج في `main` ينشر للحضور تلقائياً.
 - فرع لكل مهمة: `feat/c4-lost-bag-timer` ، `feat/backend-api` ، `design/tokens`
 - لا ترفع `.env.local` ولا أي مفتاح سري.

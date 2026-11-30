@@ -27,3 +27,8 @@ export async function getCompletions(participantId) {
 export async function getOverview() {
   return notReady('getOverview');
 }
+
+// مباشر بـ onSnapshot — ترجع دالة الإيقاف (unsubscribe)
+export function subscribeOverview(callback, onError) {
+  return notReady('subscribeOverview');
+}
