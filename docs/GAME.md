@@ -56,10 +56,12 @@ lobby ──▶ question ──▶ reveal ──▶ leaderboard ──▶ questi
 
 | المسار | الحقول | مين يكتب |
 |---|---|---|
-| `games/live` | `status`، `questionIndex`، `questionId`، `startedAt`، `endsAt`، `durationSec` | الأدمن فقط |
+| `games/live` | `status`، `questionIndex`، `questionId`، `startedAt` (**Timestamp**)، `durationSec` — و`endsAt` ينحسب عند القراءة | الأدمن فقط |
 | `players/{uid}` | `name`، `joinedAt`، `score` | المتسابق ينشئ نفسه (بدون `score`). `score` يكتبه الأدمن فقط |
 | `answers/{uid}_{questionId}` | `uid`، `questionId`، `optionId`، `answeredAt`، `points` | المتسابق ينشئها **مرة وحدة** (`answeredAt` = وقت السيرفر). `points` يكتبه الأدمن فقط |
 | `admins/{uid}` | — | يُنشأ يدوياً من Console (يحدد مين أدمن) |
+
+**الوقت:** `startedAt` و `answeredAt` ينحفظون **Timestamp** (`serverTimestamp()`) لأن قواعد الأمان تحسب بها، والفرونت ياخذهم أرقام ms. التحويل جاهز في `src/lib/api/firestoreTime.js`.
 
 **الهوية:**
 - المتسابق: **Anonymous Auth** — يعطي كل جوال `uid` ثابت بدون كلمة مرور، والقواعد تمنع أحد يجاوب باسم غيره.

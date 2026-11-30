@@ -120,6 +120,7 @@
 - **المتسابق:** دخول مجهول (`signInAnonymously`)، `joinGame`، `subscribeGame`، `submitAnswer` (مع `serverTimestamp`)، `subscribeMyAnswer`، `subscribeMe` (النقاط والترتيب)، `subscribeLeaderboard`
 - **الأدمن:** `adminSignIn` (إيميل وكلمة مرور + التحقق من `admins`)، `startQuestion`، `revealQuestion` (يحسب النقاط بـ `calcPoints` من `scoring.js`)، `showLeaderboard`، `endGame`، `resetGame`، `subscribePlayers`، `subscribeAnswerStats`
 - **الوقت:** `serverNow()` بساعة السيرفر (عشان التايمر يكون نفسه على كل الجوالات)
+- **تحويل الوقت (جاهز):** `src/lib/api/firestoreTime.js` — `startedAt` ينحفظ Timestamp (قواعد الأمان تحتاجه)، ويتحوّل لرقم للفرونت. طريقة الاستخدام مكتوبة أعلى الملف
 
 مفاتيح Firebase جاهزة في `.env.example` (للجهاز) و `.env.production` (للنشر).
 *معيار الإنجاز:* بعد `VITE_API_MODE=remote`: لعبة كاملة بين جهازين مختلفين بدون أي تعديل في ملفات الفرونت.
