@@ -1,0 +1,5 @@
+/* أنماط c3-read-the-tag — CSS Modules: أسماء الكلاسات هنا ما تتعارض مع باقي التحديات.
+   الألوان من src/styles/tokens.css فقط (قسم «تحدي 3»): --tag-bg ، --pixel-on ، --pixel-off ، --color-wrong
+   مثال:  background: var(--color-surface);   ← لا تكتب #hex هنا */
+.stage {
+}

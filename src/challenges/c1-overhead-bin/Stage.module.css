@@ -1,0 +1,5 @@
+/* أنماط c1-overhead-bin — CSS Modules: أسماء الكلاسات هنا ما تتعارض مع باقي التحديات.
+   الألوان من src/styles/tokens.css فقط (قسم «تحدي 1»): --bag-blue / --bag-orange / --bag-purple / --bag-teal ، --bin-bg ، --color-accent
+   مثال:  background: var(--color-surface);   ← لا تكتب #hex هنا */
+.stage {
+}

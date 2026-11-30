@@ -1,0 +1,25 @@
+.box {
+  margin-top: 16px;
+  padding: 12px 16px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  font-size: 0.95rem;
+}
+.box p {
+  margin: 0 0 4px;
+}
+.title {
+  font-weight: 700;
+}
+.correct {
+  background: var(--color-correct-bg, #e8f3ec);
+  border-color: var(--color-correct, #0b7a3e);
+}
+.wrong {
+  background: var(--color-wrong-bg, #fdecea);
+  border-color: var(--color-wrong, #d64933);
+}
+.neutral {
+  background: var(--color-neutral-bg, #f1f5f9);
+  border-color: var(--color-line, #d1d5db);
+}

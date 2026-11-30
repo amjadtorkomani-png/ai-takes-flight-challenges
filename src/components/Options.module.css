@@ -1,0 +1,67 @@
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.stack {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.digits {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  direction: ltr; /* 0 → 9 من اليسار مثل التصميم */
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.btn {
+  min-height: 44px; /* مناسب للمس */
+  padding: 8px 16px;
+  border: 1.5px solid var(--color-ink, #111827);
+  border-radius: 999px;
+  background: var(--color-surface, #fff);
+  color: inherit;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, opacity 0.15s;
+}
+.stack .btn {
+  border-radius: 8px;
+  text-align: start;
+}
+.digit {
+  min-width: 0;
+  padding: 2px 0;
+  border-radius: 6px;
+}
+.btn:hover:not(:disabled) {
+  background: var(--color-brand-soft, #e8f3ec);
+}
+.btn:focus-visible {
+  outline: 3px solid var(--color-brand, #0b7a3e);
+  outline-offset: 2px;
+}
+.btn:disabled {
+  cursor: default;
+}
+
+.correct {
+  background: var(--color-correct-bg, #e8f3ec);
+  border-color: var(--color-correct, #0b7a3e);
+  color: var(--color-correct, #0b7a3e);
+}
+.wrong {
+  background: var(--color-wrong-bg, #fdecea);
+  border-color: var(--color-wrong, #d64933);
+  color: var(--color-wrong, #d64933);
+}
+.neutral {
+  background: var(--color-neutral-bg, #f1f5f9);
+  border-color: var(--color-ink-soft, #4b5563);
+}
+.dimmed {
+  opacity: 0.45;
+}

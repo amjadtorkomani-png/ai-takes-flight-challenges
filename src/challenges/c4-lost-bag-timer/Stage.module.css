@@ -1,0 +1,5 @@
+/* أنماط c4-lost-bag-timer — CSS Modules: أسماء الكلاسات هنا ما تتعارض مع باقي التحديات.
+   الألوان من src/styles/tokens.css فقط (قسم «تحدي 4»): --bar-on ، --bar-off
+   مثال:  background: var(--color-surface);   ← لا تكتب #hex هنا */
+.stage {
+}

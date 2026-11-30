@@ -1,0 +1,5 @@
+/* أنماط c5-who-erased-name — CSS Modules: أسماء الكلاسات هنا ما تتعارض مع باقي التحديات.
+   الألوان من src/styles/tokens.css فقط (قسم «تحدي 5»): --terminal-bg ، --terminal-ink ، --color-correct ، --color-wrong
+   مثال:  background: var(--color-surface);   ← لا تكتب #hex هنا */
+.stage {
+}

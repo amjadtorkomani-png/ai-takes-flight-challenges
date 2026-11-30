@@ -1,0 +1,5 @@
+/* أنماط c6-trust-the-chart — CSS Modules: أسماء الكلاسات هنا ما تتعارض مع باقي التحديات.
+   الألوان من src/styles/tokens.css فقط (قسم «تحدي 6»): --chart-point ، --chart-grid ، --chart-highlight
+   مثال:  background: var(--color-surface);   ← لا تكتب #hex هنا */
+.stage {
+}
