@@ -4,7 +4,7 @@
   --tooth: 14px; /* عمق أسنان الخط المتعرّج */
   border-radius: 16px;
   overflow: hidden;
-  background: var(--color-surface);
+  background: var(--color-surface-solid);
   border: 1px solid var(--color-line);
   padding: 12px 18px 16px;
 }
@@ -25,7 +25,7 @@
   width: 30px;
   height: 7px;
   border-radius: 999px;
-  background: var(--color-surface);
+  background: var(--color-surface-solid);
 }
 .airport {
   font-family: var(--font-num);
@@ -71,7 +71,7 @@
 .missing {
   margin-top: calc(-1 * var(--tooth));
   padding: calc(var(--tooth) + 12px) 12px 12px;
-  border: 1px solid color-mix(in srgb, var(--color-ink) 18%, var(--color-surface));
+  border: 1px solid color-mix(in srgb, var(--color-ink) 18%, var(--color-surface-solid));
   border-top: 0;
   border-radius: 0 0 6px 6px;
   display: grid;

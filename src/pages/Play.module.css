@@ -149,7 +149,7 @@
   padding: 20px;
   border: 2px solid var(--color-brand);
   border-radius: 18px;
-  background: var(--color-surface);
+  background: var(--color-surface-solid);
 }
 .rankSide,
 .scoreSide {
@@ -217,7 +217,7 @@
   padding: 8px 16px;
   border: 1.5px solid var(--color-line);
   border-radius: 12px;
-  background: var(--color-surface);
+  background: var(--color-surface-solid);
 }
 .rowRank {
   display: grid;
@@ -278,7 +278,7 @@
   padding: 20px;
   border: 2px solid var(--color-brand);
   border-radius: 18px;
-  background: var(--color-surface);
+  background: var(--color-surface-solid);
   text-align: center;
 }
 .finalRank {

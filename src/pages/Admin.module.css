@@ -23,7 +23,7 @@
   padding: 48px 56px;
   border: 1.5px solid var(--color-line);
   border-radius: 24px;
-  background: var(--color-surface);
+  background: var(--color-surface-solid);
 }
 .loginLogo {
   align-self: flex-start;
@@ -234,7 +234,7 @@
   padding: 8px 24px;
   border: 1.5px solid var(--color-line);
   border-radius: 999px;
-  background: var(--color-surface);
+  background: var(--color-surface-solid);
   font-weight: 700;
 }
 .more {
@@ -380,7 +380,7 @@
   width: 52px;
   height: 52px;
   border-radius: 12px;
-  background: var(--color-surface);
+  background: var(--color-surface-solid);
   color: var(--color-ink-soft);
 }
 .barLabel {
@@ -389,7 +389,7 @@
 .track {
   height: 44px;
   border-radius: 12px;
-  background: var(--color-surface);
+  background: var(--color-surface-solid);
   overflow: hidden;
 }
 .barFill {
@@ -424,7 +424,7 @@
   padding: 20px 28px;
   border: 1.5px solid var(--color-line);
   border-radius: 16px;
-  background: var(--color-surface);
+  background: var(--color-surface-solid);
   color: var(--color-ink-soft);
   line-height: 1.6;
 }
@@ -453,7 +453,7 @@
   padding: 10px 28px;
   border: 1.5px solid var(--color-line);
   border-radius: 16px;
-  background: var(--color-surface);
+  background: var(--color-surface-solid);
   font-size: 2.25rem;
   font-weight: 700;
 }
@@ -573,7 +573,7 @@
   padding: 40px 44px;
   border: 1.5px solid var(--color-wrong);
   border-radius: 24px;
-  background: var(--color-surface);
+  background: var(--color-surface-solid);
   color: var(--color-ink);
   font-size: 1.75rem;
 }
