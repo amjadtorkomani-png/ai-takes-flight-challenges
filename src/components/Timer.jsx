@@ -1,6 +1,7 @@
 // ============================================================
-//  ✅ مشترك — التايمر (يستخدمه جوال المتسابق وشاشة الأدمن)
+//  ✅ مشترك — التايمر (جوال المتسابق + شاشة الأدمن) — حسب فيغما: 00:24 بخط Outfit
 //  يحسب الباقي من endsAt حسب ساعة السيرفر (api.serverNow) عشان كل الأجهزة تشوف نفس الرقم.
+//  الألوان: سماوي عادي ← برتقالي آخر 10 ثواني ← أحمر آخر 5 (timer/* في tokens.css)
 //  Props:
 //    endsAt       ms — نهاية السؤال
 //    durationSec  مدة السؤال (لشريط التقدم)
@@ -11,6 +12,8 @@ import { useEffect, useRef, useState } from 'react';
 import { gsap, useGSAP } from '../lib/gsap';
 import { api } from '../lib/api';
 import styles from './Timer.module.css';
+
+const mmss = (sec) => `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
 
 export default function Timer({ endsAt, durationSec, onEnd, size = 'md' }) {
   const [left, setLeft] = useState(() => Math.max(0, endsAt - api.serverNow()));
@@ -34,19 +37,19 @@ export default function Timer({ endsAt, durationSec, onEnd, size = 'md' }) {
 
   const sec = Math.ceil(left / 1000);
   const pct = durationSec ? Math.min(100, (left / (durationSec * 1000)) * 100) : 0;
-  const urgent = sec <= 5 && sec > 0;
+  const level = sec <= 5 ? 'critical' : sec <= 10 ? 'warning' : 'normal';
 
   // نبضة في آخر 5 ثواني
   useGSAP(
     () => {
-      if (urgent) gsap.fromTo(`.${styles.num}`, { scale: 1.25 }, { scale: 1, duration: 0.4, ease: 'power2.out' });
+      if (level === 'critical' && sec > 0) gsap.fromTo(`.${styles.num}`, { scale: 1.12 }, { scale: 1, duration: 0.4, ease: 'power2.out' });
     },
     { scope: root, dependencies: [sec] },
   );
 
   return (
-    <div ref={root} className={`${styles.timer} ${styles[size]} ${urgent ? styles.urgent : ''}`} role="timer" aria-live="off">
-      <span className={styles.num}>{sec}</span>
+    <div ref={root} className={`${styles.timer} ${styles[size]} ${styles[level]}`} role="timer" aria-live="off" aria-label={`باقي ${sec} ثانية`}>
+      <span className={`${styles.num} num`}>{mmss(sec)}</span>
       <div className={styles.track}>
         <div className={styles.fill} style={{ width: `${pct}%` }} />
       </div>

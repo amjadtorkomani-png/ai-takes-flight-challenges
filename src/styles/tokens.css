@@ -2,79 +2,138 @@
    🎨 متغيرات الهوية البصرية (Design Tokens)
    👤 المسؤولة: رفال (UX-01)
 
-   ⚠️ القيم الحالية مؤقتة
-   مأخوذة من ملف التصاميم المرجعية (docs/reference/AI-Takes-Flight-Challenges__.pdf)
-   عشان المشروع يشتغل من أول يوم. رفال تستبدلها بألوان وخط موقع الفعالية الحالي
-   (من ملف الهوية أو Figma أو الموقع نفسه).
+   ✅ القيم من فيغما: «AI Takes Flight — Game UI» ← صفحة 🎨 Tokens
+   الوضع داكن، والخط Alexandria (عربي) + Outfit (أرقام) — يتحمّلون من index.html.
 
    📌 القواعد للكل:
    1) الأسماء ثابتة ← لا تغيّر اسم ولا تحذفه (الكود كله معتمد عليها). تغيّر القيمة بس.
    2) ما أحد يكتب لون مباشرة (#hex) داخل مكوّن أو تحدي ← دايماً var(--اسم-المتغير).
    3) تحتاج لون جديد؟ أضفه هنا باسم واضح وبلّغ رفال — لا تخترعه داخل ملفك.
    4) تغيير قيمة هنا ينعكس على كل التحديات مرة وحدة.
+
+   القسم الأول = أسماء فيغما. القسم الثاني = الأسماء اللي يستخدمها الكود (مربوطة بأسماء فيغما).
    ============================================================ */
 :root {
-  /* ───────── الخط ───────── */
-  --font-body: 'Alexandria', system-ui, sans-serif; /* [Figma: Alexandria] الخط الأساسي لكل النصوص (يتحمّل من index.html) */
-  --font-numbers: 'Outfit', 'Alexandria', system-ui, sans-serif; /* [Figma: Outfit] جديد: الأرقام (التايمر، النقاط، العدّاد) والشعار الإنجليزي */
+  color-scheme: dark;
+
+  /* ═════════ 1) أسماء فيغما (المصدر) ═════════ */
+
+  /* Brand */
+  --figma-bg: #0b0719;                          /* color/bg */
+  --figma-bg-raised: #150d2a;                   /* color/bg-raised */
+  --figma-surface: rgb(27 20 41 / 0.85);        /* color/surface · 85% */
+  --figma-surface-solid: #1b1429;               /* color/surface-solid */
+  --figma-border: rgb(205 220 41 / 0.15);       /* color/border · 15% */
+  --figma-border-strong: rgb(205 220 41 / 0.35);/* color/border-strong · 35% */
+  --figma-primary: #cddc29;                     /* color/primary (أخضر-أصفر) */
+  --figma-on-primary: #140c26;                  /* color/on-primary (نص فوق الأساسي) */
+  --figma-accent: #00d2ff;                      /* color/accent (سماوي) */
+  --figma-text: #ffffff;                        /* color/text */
+  --figma-text-muted: #bdb5d4;                  /* color/text-muted */
+  --figma-text-faint: #8a81a6;                  /* color/text-faint */
+
+  /* Answer states */
+  --figma-correct: #2ee59d;                     /* state/correct */
+  --figma-correct-bg: rgb(46 229 157 / 0.14);   /* state/correct-bg · 14% */
+  --figma-wrong: #ff5c7a;                       /* state/wrong */
+  --figma-wrong-bg: rgb(255 92 122 / 0.14);     /* state/wrong-bg · 14% */
+  --figma-neutral: #9c93b8;                     /* state/neutral */
+  --figma-neutral-bg: rgb(156 147 184 / 0.12);  /* state/neutral-bg · 12% */
+  --figma-on-state: #140c26;                    /* state/on-state */
+
+  /* Timer */
+  --timer-normal: #00d2ff;                      /* timer/normal */
+  --timer-warning: #ffb020;                     /* timer/warning (آخر 10 ثواني) */
+  --timer-critical: #ff5c7a;                    /* timer/critical (آخر 5 ثواني) */
+  --timer-track: rgb(255 255 255 / 0.10);       /* timer/track · 10% */
+
+  /* Simulation */
+  --sim-aircraft: #ffffff;
+  --sim-runway: #2a2140;
+  --sim-runway-marking: #cddc29;
+  --sim-path: #00d2ff;
+  --sim-target: #2ee59d;
+  --sim-obstacle: #ff5c7a;
+  --sim-weather: #7a6fa3;
+  --sim-grid: rgb(205 220 41 / 0.06);           /* sim/grid · 6% */
+
+  /* Typography — Alexandria (عربي) · Outfit (أرقام) */
+  --font-body: 'Alexandria', system-ui, sans-serif;
+  --font-num: 'Outfit', 'Alexandria', system-ui, sans-serif; /* التايمر والنقاط والأرقام */
+
+  /* Spacing (4px base) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  /* Radius · Touch */
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-pill: 999px;
+  --tap-min: 44px;      /* أقل ارتفاع لأي زر */
+  --tap-comfort: 56px;  /* الأزرار الرئيسية */
+
+  /* ═════════ 2) الأسماء اللي يستخدمها الكود ═════════ */
 
   /* ───────── الألوان الأساسية (القشرة والصفحات) ───────── */
-  /* القيم من Figma ← صفحة Tokens (Brand). الاسم بين [] = اسمه في Figma */
-  --color-brand: #cddc29;                  /* [color/primary] اللون الرئيسي: الزر الأساسي، الشعار، شريط التقدم */
-  --color-brand-soft: rgb(205 220 41 / 0.15); /* [color/border] نسخة خفيفة من الرئيسي: خلفية الزر لما يمرّ عليه الماوس */
-  --color-ink: #ffffff;                    /* [color/text] لون النص الأساسي + حدود أزرار الخيارات + زر «التالي» */
-  --color-ink-soft: #bdb5d4;               /* [color/text-muted] نص ثانوي: أرقام التقدم «1 / 6»، الملاحظات */
-  --color-line: rgb(205 220 41 / 0.15);    /* [color/border] الحدود والخطوط الفاصلة + خلفية شريط التقدم الفاضي */
-  --color-surface: #1b1429;                /* [color/surface-solid] خلفية البطاقة (كرت التحدي) + الحقول */
-  --color-bg: #0b0719;                     /* [color/bg] خلفية الصفحة كاملة */
-  /* جديد (موجود في Figma وما كان له متغير): */
-  --color-bg-raised: #150d2a;              /* [color/bg-raised] طبقة أفتح شوي من الخلفية: التوهج أعلى الصفحة، الزر المقفل */
-  --color-on-brand: #140c26;               /* [color/on-primary] النص فوق الزر الأصفر */
-  --color-info: #00d2ff;                   /* [color/accent] السماوي: السطر الصغير فوق العنوان «مسابقة AI Takes Flight» */
-  --color-ink-faint: #8a81a6;              /* [color/text-faint] نص باهت: النص داخل الحقل الفاضي، عدّاد الأحرف، الزر المقفل */
-  --color-line-strong: rgb(205 220 41 / 0.35); /* [color/border-strong] حد أوضح */
-  --color-overlay: rgb(11 7 25 / 0.8);     /* جديد (FE-02): الطبقة الداكنة ورا النوافذ المنبثقة (تأكيد التصفير) — نفس --color-bg بشفافية */
+  --color-brand: var(--figma-primary);          /* اللون الرئيسي: الأزرار الرئيسية، العناوين الصغيرة */
+  --color-brand-soft: var(--figma-border);      /* خلفية خفيفة من الرئيسي (hover) */
+  --color-on-brand: var(--figma-on-primary);    /* نص فوق اللون الرئيسي */
+  --color-accent: var(--figma-accent);          /* السماوي: التايمر، الاختيار، علامة «كرسيك هنا» */
+  --color-ink: var(--figma-text);               /* النص الأساسي */
+  --color-ink-soft: var(--figma-text-muted);    /* نص ثانوي */
+  --color-ink-faint: var(--figma-text-faint);   /* نص باهت (ملاحظات صغيرة) */
+  --color-line: var(--figma-border);            /* الحدود والفواصل */
+  --color-line-strong: var(--figma-border-strong);
+  --color-surface: var(--figma-surface);        /* خلفية البطاقات والأزرار */
+  --color-surface-solid: var(--figma-surface-solid);
+  --color-bg: var(--figma-bg);                  /* خلفية الصفحة */
+  --color-bg-raised: var(--figma-bg-raised);
+  --color-overlay: rgb(11 7 25 / 0.8);           /* الطبقة الداكنة ورا النوافذ المنبثقة (تأكيد التصفير في لوحة الأدمن) */
 
-  /* ───────── حالات الإجابة (الخيارات + صندوق الشرح) ───────── */
-  /* القيم من Figma ← صفحة Tokens (Answer states) */
-  --color-correct: #2ee59d;                /* [state/correct] حد ونص الإجابة الصح */
-  --color-correct-bg: rgb(46 229 157 / 0.14); /* [state/correct-bg] خلفية الإجابة الصح وصندوق «صح ✓» */
-  --color-wrong: #ff5c7a;                  /* [state/wrong] حد ونص الإجابة الغلط + رسائل الخطأ */
-  --color-wrong-bg: rgb(255 92 122 / 0.14); /* [state/wrong-bg] خلفية الإجابة الغلط وصندوق «مو بالضبط» */
-  --color-neutral-bg: rgb(156 147 184 / 0.12); /* [state/neutral-bg] تحدي 2 (ما فيه جواب صح): خلفية الاختيار وصندوق الشرح */
-  --color-neutral: #9c93b8;                /* [state/neutral] جديد: حد ونص الاختيار المحايد */
+  /* ───────── حالات الإجابة ───────── */
+  --color-correct: var(--figma-correct);
+  --color-correct-bg: var(--figma-correct-bg);
+  --color-wrong: var(--figma-wrong);
+  --color-wrong-bg: var(--figma-wrong-bg);
+  --color-neutral: var(--figma-neutral);
+  --color-neutral-bg: var(--figma-neutral-bg);
+  --color-on-state: var(--figma-on-state);
 
   /* ───────── تحدي 1: دبّر مكان لشنطتك ───────── */
-  --bag-blue: #3d5a99;   /* الشنط — الاسم يطابق color في data.js ← var(--bag-${bag.color}) */
-  --bag-orange: #c0663a;
-  --bag-purple: #6b5aa6;
-  --bag-teal: #2a7f7f;
-  --bin-bg: #eef1f6;     /* خلفية الكبينة (الخانات الفاضية) */
-  --color-accent: #b7791f; /* علامة «كرسيك هنا» */
+  --bag-blue: var(--sim-runway);   /* الشنط موحّدة في فيغما (حدود بس) */
+  --bag-orange: var(--sim-runway);
+  --bag-purple: var(--sim-runway);
+  --bag-teal: var(--sim-runway);
+  --bag-outline: var(--figma-text-muted); /* حدود الشنطة */
+  --bag-mine: var(--figma-primary);       /* شنطتك (أصفر عند الكشف) */
+  --bin-bg: var(--figma-bg-raised);       /* خلفية الكبينة */
 
   /* ───────── تحدي 2: مين فتح الكبينة؟ ───────── */
-  --night-overlay: rgb(15 18 30 / 0.85); /* الطبقة الداكنة لما «تنطفي الأنوار» */
+  --night-overlay: rgb(11 7 25 / 0.85);
 
   /* ───────── تحدي 3: اقرأ البطاقة ───────── */
-  --tag-bg: #fff8ec;     /* خلفية بطاقة الشنطة (كريمي) */
-  --pixel-on: #1f2433;   /* البكسل المعبّى في شبكة الرقم */
-  --pixel-off: #e5e7eb;  /* البكسل الفاضي */
-  /* علامة «؟» والخط المتعرّج المقطوع ← استخدم --color-wrong */
+  --tag-bg: #ffffff;                      /* البطاقة بيضا في فيغما */
+  --tag-ink: var(--figma-on-primary);
+  --pixel-on: var(--figma-on-primary);
+  --pixel-off: #e9e6f2;
 
   /* ───────── تحدي 4: العداد شغّال ───────── */
-  --bar-on: #d64933;     /* العمود الشغّال (الحالة الحالية للشنطة) */
-  --bar-off: #e5e7eb;    /* العمود اللي ما وصله العداد */
+  --bar-on: var(--sim-path);              /* العمود الشغّال (سماوي) */
+  --bar-off: var(--timer-track);          /* العمود اللي ما وصله العداد */
 
   /* ───────── تحدي 5: مين مسح الاسم؟ ───────── */
-  --terminal-bg: #1f2433;  /* خلفية كرت الملف الداكن */
-  --terminal-ink: #e5e7eb; /* النص داخل الكرت الداكن */
-  /* «✓ موجود» ← --color-correct ، «✕ اختفى» ← --color-wrong */
+  --terminal-bg: var(--figma-bg-raised);
+  --terminal-ink: var(--figma-text);
 
   /* ───────── تحدي 6: تثق بالرسم؟ ───────── */
-  --chart-point: #3b6fd4;     /* نقاط الرسم */
-  --chart-grid: #e5e7eb;      /* خطوط الشبكة والمحاور */
-  --chart-highlight: #d64933; /* نقطة أسبوع 5 بعد الكشف */
+  --chart-point: var(--sim-path);         /* نقاط الرسم */
+  --chart-grid: var(--sim-grid);          /* خطوط الشبكة */
+  --chart-highlight: var(--figma-wrong);  /* النقطة الغلط (6.5) */
+  --chart-corrected: var(--figma-correct);/* النقطة المصححة (8.7) */
 }
-
-/* 🌙 الوضع الليلي — اختياري: لو موقع الفعالية فيه dark mode، رفال تعرّف نفس الأسماء هنا بقيم ليلية */
-/* @media (prefers-color-scheme: dark) { :root { --color-bg: ...; } } */

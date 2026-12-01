@@ -1,0 +1,98 @@
+rules_version = '2';
+
+// ============================================================
+//  👤 غيداء (BE-03) — قواعد أمان Firestore (docs/GAME.md)
+//  النشر: firebase deploy --only firestore:rules
+//
+//  المتسابق: يدخل باسمه (Anonymous)، يجاوب مرة وحدة على السؤال الحالي قبل الوقت،
+//            وما يقدر يكتب نقاط ولا يغيّر حالة اللعبة ولا يجاوب باسم غيره.
+//  الأدمن:   Email/Password + مستند في admins/{uid} — يتحكم ويحسب النقاط ويصفّر.
+// ============================================================
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+    function isAdmin() {
+      return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+    function game() {
+      return get(/databases/$(database)/documents/games/live).data;
+    }
+    function validName(n) {
+      return n is string && n.size() >= 1 && n.size() <= 40;
+    }
+
+    // ── حالة اللعبة: الكل يقرأ، الأدمن بس يكتب ──
+    match /games/{gameId} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+
+    // ── مين أدمن: ينشأ يدوي من Console، وكل واحد يقدر يتأكد من نفسه بس ──
+    match /admins/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow write: if false;
+    }
+
+    // ── المتسابقين ──
+    match /players/{uid} {
+      allow read: if signedIn(); // الترتيب يحتاج قراءة الكل
+
+      // ينشئ نفسه بس، والنقاط تبدأ صفر، ووقت الدخول = وقت السيرفر
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['name', 'joinedAt', 'score'])
+        && validName(request.resource.data.name)
+        && request.resource.data.joinedAt == request.time
+        && request.resource.data.score == 0;
+
+      // المتسابق يغيّر اسمه بس — والأدمن يغيّر النقاط بس
+      allow update: if (signedIn() && request.auth.uid == uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name'])
+          && validName(request.resource.data.name))
+        || (isAdmin()
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['score'])
+          && request.resource.data.score is int);
+
+      allow delete: if isAdmin();
+    }
+
+    // ── الإجابات: {uid}_{questionId} ──
+    match /answers/{answerId} {
+      // المتسابق يقرأ إجاباته بس (حتى لو لسا ما انشأت)، والأدمن يقرأ الكل
+      allow read: if isAdmin()
+        || (signedIn() && answerId.split('_')[0] == request.auth.uid);
+
+      // إجابة وحدة: create ينجح بس لو المستند مو موجود — والتعديل ممنوع على المتسابق
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['uid', 'questionId', 'optionId', 'answeredAt', 'points'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.questionId is int
+        && answerId == request.auth.uid + '_' + string(request.resource.data.questionId)
+        && request.resource.data.optionId is string
+        && request.resource.data.optionId.size() <= 20
+        && request.resource.data.points == null
+        && request.resource.data.answeredAt == request.time
+        && exists(/databases/$(database)/documents/players/$(request.auth.uid))
+        && game().status == 'question'
+        && game().questionId == request.resource.data.questionId
+        && request.time <= game().startedAt + duration.value(game().durationSec + 2, 's');
+
+      // الأدمن بس يكتب النقاط وقت الكشف
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['points'])
+        && request.resource.data.points is int;
+
+      allow delete: if isAdmin();
+    }
+
+    // ── ساعة السيرفر: كل جهاز يكتب ويقرأ مستنده بس (لـ serverNow) ──
+    match /clock/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow write: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['t'])
+        && request.resource.data.t == request.time;
+    }
+  }
+}
