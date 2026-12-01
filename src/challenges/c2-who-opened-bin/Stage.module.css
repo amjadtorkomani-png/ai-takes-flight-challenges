@@ -1,5 +1,202 @@
-/* أنماط c2-who-opened-bin — CSS Modules: أسماء الكلاسات هنا ما تتعارض مع باقي التحديات.
-   الألوان من src/styles/tokens.css فقط (قسم «تحدي 2»): --night-overlay
-   مثال:  background: var(--color-surface);   ← لا تكتب #hex هنا */
+/* أنماط c2-who-opened-bin — الألوان من src/styles/tokens.css فقط (بدون #hex).
+   الحالة الافتراضية هنا = «الأنوار شغّالة»، والأنيميشن (Stage.jsx) يطفيها ويرجّعها. */
 .stage {
+  position: relative;
+  isolation: isolate; /* طبقة الليل والحلقة والزر يترتبون داخل المشهد بس */
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--color-bg);
+  border: 1px solid var(--color-line);
+}
+
+/* ── المقصورة ── */
+.cabin {
+  position: relative;
+  padding-bottom: 16px;
+}
+
+/* سقف المقصورة: شريط الإضاءة فوق */
+.ceiling {
+  position: relative;
+  height: 32px;
+  background: var(--color-bg-raised);
+}
+.ceilingLit {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--color-ink) 10%, var(--color-surface));
+}
+
+/* صف الكبائن (22 يمين ← 26 يسار، RTL) */
+.bins {
+  display: flex;
+  gap: 6px;
+  padding: 10px 8px 0;
+}
+.binCol {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+}
+.bin {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 47 / 43;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--color-ink) 6%, var(--color-surface));
+  border: 1px solid var(--color-line);
+}
+.binNum {
+  font-family: var(--font-numbers);
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1;
+  color: var(--color-ink-faint);
+}
+.targetNum {
+  position: relative;
+  z-index: 2; /* رقم 24 يبان حتى والأنوار طافية */
+  color: var(--color-info);
+}
+
+/* كبينة 24: حلقة متوهجة + غطاء (فوق طبقة الليل) */
+.ring {
+  position: absolute;
+  inset: -1px;
+  z-index: 2;
+  border-radius: 8px;
+  border: 2px solid var(--color-info);
+  background: var(--color-bg);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--color-info) 55%, transparent);
+  opacity: 0;
+  pointer-events: none;
+}
+.lid {
+  position: absolute;
+  z-index: 3;
+  inset-inline: -4px;
+  top: -6px;
+  height: 9px;
+  border-radius: 5px;
+  background: var(--color-info);
+  transform-origin: right center; /* المفصل يمين، والطرف الأيسر يرتفع (مثل Figma) */
+  opacity: 0;
+}
+
+/* المقاعد (شكل فقط — بدون أشخاص): مجموعتين × 3 أعمدة × 3 صفوف */
+.seats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr) 14px repeat(3, 1fr); /* العمود الرابع = الممر */
+  gap: 8px 6px;
+  padding: 22px 24px 0;
+}
+.seat {
+  height: 18px;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--color-ink) 5%, var(--color-surface));
+}
+
+/* طبقة «الأنوار طافية» */
+.night {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--night-overlay);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ── زر «شوف مرة ثانية» ── */
+.replay {
+  position: relative;
+  z-index: 2; /* فوق طبقة الليل */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 4px auto 16px;
+  min-height: 44px;
+  padding: 8px 24px;
+  border-radius: 999px;
+  border: 1px solid var(--color-line-strong);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font: inherit;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+}
+.replay:hover:not(:disabled) {
+  background: var(--color-brand-soft);
+}
+.replay:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+.replay:disabled {
+  color: var(--color-ink-faint);
+  border-color: var(--color-line);
+  cursor: not-allowed;
+}
+
+/* ── الكشف ── */
+.stage[data-revealed] .ring {
+  opacity: 1;
+}
+.stage[data-revealed] .lid {
+  opacity: 1;
+  transform: translateY(-8px) rotate(12deg);
+}
+.stage[data-revealed] .seats {
+  opacity: 0.35; /* البطاقات تغطي المقاعد مثل Figma */
+}
+.reveal {
+  position: relative;
+  z-index: 2;
+  margin-top: -78px;
+  padding: 0 16px 14px;
+  display: grid;
+  gap: 10px;
+}
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.stat {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 8px 6px 6px;
+  border-radius: 12px;
+  border: 1px solid var(--color-line-strong);
+  background: var(--color-bg);
+  color: var(--color-ink-soft);
+  font-size: 1rem;
+}
+.num {
+  font-family: var(--font-numbers);
+  font-weight: 800;
+  font-size: 2rem;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+.numPassengers {
+  color: var(--color-info);
+}
+.numCrew {
+  color: var(--color-brand);
+}
+.note {
+  margin: 0;
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-wrap: balance;
+  color: var(--color-ink);
+}
+.total {
+  font-family: var(--font-numbers);
 }
