@@ -15,23 +15,33 @@
    ============================================================ */
 :root {
   /* ───────── الخط ───────── */
-  --font-body: 'IBM Plex Sans Arabic', system-ui, sans-serif; /* الخط الأساسي لكل النصوص (يتحمّل من index.html) */
+  --font-body: 'Alexandria', system-ui, sans-serif; /* [Figma: Alexandria] الخط الأساسي لكل النصوص (يتحمّل من index.html) */
+  --font-numbers: 'Outfit', 'Alexandria', system-ui, sans-serif; /* [Figma: Outfit] جديد: الأرقام (التايمر، النقاط، العدّاد) والشعار الإنجليزي */
 
   /* ───────── الألوان الأساسية (القشرة والصفحات) ───────── */
-  --color-brand: #0b7a3e;      /* اللون الرئيسي: العناوين الصغيرة، الروابط، شريط التقدم */
-  --color-brand-soft: #e8f3ec; /* نسخة فاتحة من الرئيسي: خلفية الزر لما يمرّ عليه الماوس */
-  --color-ink: #111827;        /* لون النص الأساسي + حدود أزرار الخيارات + زر «التالي» */
-  --color-ink-soft: #4b5563;   /* نص ثانوي: أرقام التقدم «1 / 6»، الملاحظات */
-  --color-line: #d1d5db;       /* الحدود والخطوط الفاصلة + خلفية شريط التقدم الفاضي */
-  --color-surface: #ffffff;    /* خلفية البطاقة (كرت التحدي) */
-  --color-bg: #f6f7f9;         /* خلفية الصفحة كاملة */
+  /* القيم من Figma ← صفحة Tokens (Brand). الاسم بين [] = اسمه في Figma */
+  --color-brand: #cddc29;                  /* [color/primary] اللون الرئيسي: الزر الأساسي، الشعار، شريط التقدم */
+  --color-brand-soft: rgb(205 220 41 / 0.15); /* [color/border] نسخة خفيفة من الرئيسي: خلفية الزر لما يمرّ عليه الماوس */
+  --color-ink: #ffffff;                    /* [color/text] لون النص الأساسي + حدود أزرار الخيارات + زر «التالي» */
+  --color-ink-soft: #bdb5d4;               /* [color/text-muted] نص ثانوي: أرقام التقدم «1 / 6»، الملاحظات */
+  --color-line: rgb(205 220 41 / 0.15);    /* [color/border] الحدود والخطوط الفاصلة + خلفية شريط التقدم الفاضي */
+  --color-surface: #1b1429;                /* [color/surface-solid] خلفية البطاقة (كرت التحدي) + الحقول */
+  --color-bg: #0b0719;                     /* [color/bg] خلفية الصفحة كاملة */
+  /* جديد (موجود في Figma وما كان له متغير): */
+  --color-bg-raised: #150d2a;              /* [color/bg-raised] طبقة أفتح شوي من الخلفية: التوهج أعلى الصفحة، الزر المقفل */
+  --color-on-brand: #140c26;               /* [color/on-primary] النص فوق الزر الأصفر */
+  --color-info: #00d2ff;                   /* [color/accent] السماوي: السطر الصغير فوق العنوان «مسابقة AI Takes Flight» */
+  --color-ink-faint: #8a81a6;              /* [color/text-faint] نص باهت: النص داخل الحقل الفاضي، عدّاد الأحرف، الزر المقفل */
+  --color-line-strong: rgb(205 220 41 / 0.35); /* [color/border-strong] حد أوضح */
 
   /* ───────── حالات الإجابة (الخيارات + صندوق الشرح) ───────── */
-  --color-correct: #0b7a3e;    /* حد ونص الإجابة الصح */
-  --color-correct-bg: #e8f3ec; /* خلفية الإجابة الصح وصندوق «صح ✓» */
-  --color-wrong: #d64933;      /* حد ونص الإجابة الغلط */
-  --color-wrong-bg: #fdecea;   /* خلفية الإجابة الغلط وصندوق «مو بالضبط» */
-  --color-neutral-bg: #f1f5f9; /* تحدي 2 (ما فيه جواب صح): خلفية الاختيار وصندوق الشرح */
+  /* القيم من Figma ← صفحة Tokens (Answer states) */
+  --color-correct: #2ee59d;                /* [state/correct] حد ونص الإجابة الصح */
+  --color-correct-bg: rgb(46 229 157 / 0.14); /* [state/correct-bg] خلفية الإجابة الصح وصندوق «صح ✓» */
+  --color-wrong: #ff5c7a;                  /* [state/wrong] حد ونص الإجابة الغلط + رسائل الخطأ */
+  --color-wrong-bg: rgb(255 92 122 / 0.14); /* [state/wrong-bg] خلفية الإجابة الغلط وصندوق «مو بالضبط» */
+  --color-neutral-bg: rgb(156 147 184 / 0.12); /* [state/neutral-bg] تحدي 2 (ما فيه جواب صح): خلفية الاختيار وصندوق الشرح */
+  --color-neutral: #9c93b8;                /* [state/neutral] جديد: حد ونص الاختيار المحايد */
 
   /* ───────── تحدي 1: دبّر مكان لشنطتك ───────── */
   --bag-blue: #3d5a99;   /* الشنط — الاسم يطابق color في data.js ← var(--bag-${bag.color}) */
