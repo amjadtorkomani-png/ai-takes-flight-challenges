@@ -1,0 +1,326 @@
+/* شاشة المتسابق — الشكل من Figma (A2 → A6)، الألوان كلها من tokens.css */
+
+.page {
+  display: flex;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background:
+    radial-gradient(120% 45% at 50% 0%, var(--color-bg-raised), transparent 70%),
+    var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 440px;
+  margin-inline: auto;
+  padding: 0 16px max(20px, env(safe-area-inset-bottom));
+}
+
+/* ───── الشريط العلوي (ثابت في كل الحالات) ───── */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  margin-inline: -16px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--color-line);
+  background: var(--color-bg);
+}
+.hello {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 700;
+  font-size: 1rem;
+}
+.myPoints {
+  flex: none;
+  font-size: 0.875rem;
+  color: var(--color-ink-soft);
+}
+.myPoints b {
+  font-family: var(--font-numbers);
+  font-size: 1.0625rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-brand);
+  margin-inline-end: 4px;
+}
+
+.hint {
+  margin: auto 0 0;
+  padding-block-start: 24px;
+  text-align: center;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--color-ink-faint);
+}
+
+/* ───── lobby ───── */
+.lobby {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-block-start: 18vh;
+}
+.ring {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 120px;
+  height: 120px;
+  border: 2px solid var(--color-brand);
+  border-radius: 50%;
+  background: var(--color-bg-raised);
+  box-shadow: 0 0 32px var(--color-brand-soft);
+}
+.pulse {
+  position: absolute;
+  inset: -2px;
+  border: 2px solid var(--color-brand);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.ringPlane {
+  width: 44px;
+  height: 44px;
+  margin: 0;
+}
+.lobbyText {
+  margin-block-start: 32px;
+}
+.lobbyTitle {
+  margin: 0;
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.lobbyLead {
+  margin: 8px 0 0;
+  font-size: 1.25rem;
+  color: var(--color-ink-soft);
+}
+
+/* ───── question + reveal ───── */
+.questionWrap {
+  padding-block-start: 16px;
+}
+.error {
+  margin: 12px 0 0;
+  padding: 12px 14px;
+  border: 1.5px solid var(--color-wrong);
+  border-radius: 12px;
+  background: var(--color-wrong-bg);
+  text-align: center;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+/* ───── leaderboard ───── */
+.standings {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding-block-start: 20px;
+}
+.eyebrow {
+  margin: 0 0 12px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--color-info);
+}
+.rankCard {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 20px;
+  border: 2px solid var(--color-brand);
+  border-radius: 18px;
+  background: var(--color-surface);
+}
+.rankSide,
+.scoreSide {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.scoreSide {
+  align-items: center;
+}
+.rankLabel {
+  font-size: 0.9375rem;
+  color: var(--color-ink-soft);
+}
+.rankRow {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.rankNum {
+  font-family: var(--font-numbers);
+  font-size: 3rem;
+  line-height: 1.1;
+}
+.rankOf {
+  font-size: 0.875rem;
+  color: var(--color-ink-soft);
+}
+.up,
+.down {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+.up {
+  color: var(--color-correct);
+}
+.down {
+  color: var(--color-wrong);
+}
+.bigScore {
+  font-family: var(--font-numbers);
+  font-size: 2.75rem;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-brand);
+}
+
+.listTitle {
+  margin: 28px 0 12px;
+  font-size: 1.375rem;
+}
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 8px 16px;
+  border: 1.5px solid var(--color-line);
+  border-radius: 12px;
+  background: var(--color-surface);
+}
+.rowRank {
+  display: grid;
+  place-items: center;
+  flex: none;
+  min-width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  font-family: var(--font-numbers);
+  font-weight: 700;
+  color: var(--color-ink-soft);
+}
+.rowName {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 700;
+}
+.rowScore {
+  flex: none;
+  font-family: var(--font-numbers);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-ink-soft);
+}
+/* سطري يتميّز بلون */
+.rowMe {
+  border-color: var(--color-brand);
+}
+.rowMe .rowRank {
+  background: var(--color-brand);
+  color: var(--color-on-brand);
+}
+.rowMe .rowScore {
+  color: var(--color-brand);
+}
+
+/* ───── ended ───── */
+.ended {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding-block-start: 28px;
+}
+.endTitle {
+  margin: 0 0 20px;
+  text-align: center;
+  font-size: 2rem;
+  line-height: 1.3;
+}
+.finalCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 20px;
+  border: 2px solid var(--color-brand);
+  border-radius: 18px;
+  background: var(--color-surface);
+  text-align: center;
+}
+.finalRank {
+  font-family: var(--font-numbers);
+  font-size: 3.5rem;
+  line-height: 1.1;
+  color: var(--color-brand);
+}
+.finalMeta {
+  font-size: 0.9375rem;
+}
+.podiumWrap {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  min-height: 240px;
+  padding-block-start: 32px;
+}
+.thanks {
+  margin: 16px 0 0;
+  text-align: center;
+  font-size: 0.9375rem;
+  color: var(--color-ink-soft);
+}
+
+/* ───── التحميل ───── */
+.loader {
+  width: 28px;
+  height: 28px;
+  margin: auto;
+  border: 3px solid var(--color-line);
+  border-top-color: var(--color-brand);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .loader {
+    animation-duration: 2.4s;
+  }
+}

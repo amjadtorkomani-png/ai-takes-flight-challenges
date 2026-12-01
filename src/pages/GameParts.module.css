@@ -1,0 +1,139 @@
+/* قطع مشتركة (الشعار + منصة التتويج) — الألوان كلها من tokens.css */
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-numbers);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+.logoAccent {
+  color: var(--color-brand);
+}
+.plane {
+  width: 1.2em;
+  height: 1.2em;
+  color: var(--color-brand);
+  transform: rotate(45deg);
+  margin-inline-start: 4px;
+}
+
+/* ───── منصة التتويج ───── */
+.podium {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: end;
+  gap: var(--podium-gap);
+  width: 100%;
+  direction: rtl;
+}
+.place {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  min-width: 0;
+}
+.who {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  min-width: 0;
+}
+.name {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+.score {
+  font-family: var(--font-numbers);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.block {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--color-line);
+  border-bottom: 0;
+  border-radius: 14px 14px 0 0;
+  background: var(--color-surface);
+  font-family: var(--font-numbers);
+  font-weight: 700;
+}
+
+/* ألوان كل مركز (مثل Figma): الأول أصفر، الثاني سماوي، الثالث باهت */
+[data-place='1'] .block {
+  background: var(--color-brand);
+  border-color: var(--color-brand);
+  color: var(--color-on-brand);
+}
+[data-place='1'] .score {
+  color: var(--color-brand);
+}
+[data-place='2'] .block,
+[data-place='2'] .score {
+  color: var(--color-info);
+}
+[data-place='3'] .block,
+[data-place='3'] .score {
+  color: var(--color-ink-soft);
+}
+.me .name {
+  color: var(--color-brand);
+}
+
+/* الجوال */
+.sm {
+  --podium-gap: 10px;
+}
+.sm .name {
+  font-size: 1rem;
+}
+.sm .score {
+  font-size: 0.9375rem;
+}
+.sm .block {
+  font-size: 2.25rem;
+}
+.sm [data-place='1'] .block {
+  height: 150px;
+}
+.sm [data-place='2'] .block {
+  height: 118px;
+}
+.sm [data-place='3'] .block {
+  height: 92px;
+}
+
+/* الشاشة الكبيرة */
+.lg {
+  --podium-gap: 32px;
+  max-width: 1100px;
+  margin-inline: auto;
+}
+.lg .name {
+  font-size: 3rem;
+}
+.lg .score {
+  font-size: 2.25rem;
+}
+.lg .block {
+  font-size: 7rem;
+  border-radius: 24px 24px 0 0;
+}
+.lg [data-place='1'] .block {
+  height: min(40vh, 420px);
+}
+.lg [data-place='2'] .block {
+  height: min(30vh, 320px);
+}
+.lg [data-place='3'] .block {
+  height: min(23vh, 250px);
+}
