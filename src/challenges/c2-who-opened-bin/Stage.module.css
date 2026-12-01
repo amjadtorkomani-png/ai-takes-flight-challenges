@@ -49,7 +49,7 @@
   border: 1px solid var(--color-line);
 }
 .binNum {
-  font-family: var(--font-numbers);
+  font-family: var(--font-num);
   font-weight: 700;
   font-size: 0.95rem;
   line-height: 1;
@@ -58,7 +58,7 @@
 .targetNum {
   position: relative;
   z-index: 2; /* رقم 24 يبان حتى والأنوار طافية */
-  color: var(--color-info);
+  color: var(--color-accent);
 }
 
 /* كبينة 24: حلقة متوهجة + غطاء (فوق طبقة الليل) */
@@ -67,9 +67,9 @@
   inset: -1px;
   z-index: 2;
   border-radius: 8px;
-  border: 2px solid var(--color-info);
+  border: 2px solid var(--color-accent);
   background: var(--color-bg);
-  box-shadow: 0 0 18px color-mix(in srgb, var(--color-info) 55%, transparent);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--color-accent) 55%, transparent);
   opacity: 0;
   pointer-events: none;
 }
@@ -80,7 +80,7 @@
   top: -6px;
   height: 9px;
   border-radius: 5px;
-  background: var(--color-info);
+  background: var(--color-accent);
   transform-origin: right center; /* المفصل يمين، والطرف الأيسر يرتفع (مثل Figma) */
   opacity: 0;
 }
@@ -177,14 +177,14 @@
   font-size: 1rem;
 }
 .num {
-  font-family: var(--font-numbers);
+  font-family: var(--font-num);
   font-weight: 800;
   font-size: 2rem;
   line-height: 1.15;
   font-variant-numeric: tabular-nums;
 }
 .numPassengers {
-  color: var(--color-info);
+  color: var(--color-accent);
 }
 .numCrew {
   color: var(--color-brand);

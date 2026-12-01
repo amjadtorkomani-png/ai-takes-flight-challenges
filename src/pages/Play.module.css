@@ -49,7 +49,7 @@
   color: var(--color-ink-soft);
 }
 .myPoints b {
-  font-family: var(--font-numbers);
+  font-family: var(--font-num);
   font-size: 1.0625rem;
   font-variant-numeric: tabular-nums;
   color: var(--color-brand);
@@ -139,7 +139,7 @@
   margin: 0 0 12px;
   font-size: 0.9375rem;
   font-weight: 500;
-  color: var(--color-info);
+  color: var(--color-accent);
 }
 .rankCard {
   display: flex;
@@ -170,7 +170,7 @@
   gap: 8px;
 }
 .rankNum {
-  font-family: var(--font-numbers);
+  font-family: var(--font-num);
   font-size: 3rem;
   line-height: 1.1;
 }
@@ -190,7 +190,7 @@
   color: var(--color-wrong);
 }
 .bigScore {
-  font-family: var(--font-numbers);
+  font-family: var(--font-num);
   font-size: 2.75rem;
   line-height: 1.1;
   font-variant-numeric: tabular-nums;
@@ -226,7 +226,7 @@
   min-width: 28px;
   height: 28px;
   border-radius: 8px;
-  font-family: var(--font-numbers);
+  font-family: var(--font-num);
   font-weight: 700;
   color: var(--color-ink-soft);
 }
@@ -240,7 +240,7 @@
 }
 .rowScore {
   flex: none;
-  font-family: var(--font-numbers);
+  font-family: var(--font-num);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   color: var(--color-ink-soft);
@@ -282,7 +282,7 @@
   text-align: center;
 }
 .finalRank {
-  font-family: var(--font-numbers);
+  font-family: var(--font-num);
   font-size: 3.5rem;
   line-height: 1.1;
   color: var(--color-brand);

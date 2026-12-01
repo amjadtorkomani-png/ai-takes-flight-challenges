@@ -158,8 +158,8 @@
   white-space: nowrap;
 }
 .count b {
-  font-family: var(--font-numbers);
-  color: var(--color-info);
+  font-family: var(--font-num);
+  color: var(--color-accent);
   margin-inline-end: 8px;
 }
 .logout {
@@ -213,10 +213,10 @@
   color: var(--color-ink-soft);
 }
 .joinedNum {
-  font-family: var(--font-numbers);
+  font-family: var(--font-num);
   font-size: 9rem;
   line-height: 1;
-  color: var(--color-info);
+  color: var(--color-accent);
 }
 .chips {
   display: flex;
@@ -239,7 +239,7 @@
 }
 .more {
   align-self: center;
-  font-family: var(--font-numbers);
+  font-family: var(--font-num);
   color: var(--color-ink-soft);
 }
 .joinCard {
@@ -267,7 +267,7 @@
   font-weight: 700;
 }
 .joinUrl {
-  font-family: var(--font-numbers);
+  font-family: var(--font-num);
   font-size: 1.75rem;
   font-weight: 700;
   word-break: break-all;
@@ -286,7 +286,7 @@
   margin: 0;
   font-size: 2.5rem;
   font-weight: 700;
-  color: var(--color-info);
+  color: var(--color-accent);
 }
 .qText {
   max-width: 1500px;
@@ -298,8 +298,8 @@
 .bigTimer {
   width: min(1100px, 100%);
   /* Figma: الرقم والشريط سماوي. نغيّر المتغيرات داخل هذا الصندوق بس (لون «آخر 5 ثواني» الأحمر يبقى) */
-  --color-ink: var(--color-info);
-  --color-brand: var(--color-info);
+  --color-ink: var(--color-accent);
+  --color-brand: var(--color-accent);
 }
 .bigTimer [role='timer'] {
   flex-direction: column;
@@ -312,12 +312,12 @@
 .clock {
   display: block;
   margin-block-end: 12px;
-  font-family: var(--font-numbers);
+  font-family: var(--font-num);
   font-size: clamp(8rem, 26vh, 17rem);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   line-height: 1;
-  color: var(--color-info);
+  color: var(--color-accent);
 }
 .clockUrgent {
   color: var(--color-wrong);
@@ -333,7 +333,7 @@
   color: var(--color-ink);
 }
 .answered b {
-  font-family: var(--font-numbers);
+  font-family: var(--font-num);
   font-size: 4.75rem;
   color: var(--color-brand);
   margin-inline: 8px;
@@ -400,7 +400,7 @@
   transform-origin: right center; /* RTL: يعبّى من اليمين */
 }
 .barCount {
-  font-family: var(--font-numbers);
+  font-family: var(--font-num);
   font-variant-numeric: tabular-nums;
   text-align: left;
 }
@@ -464,11 +464,11 @@
   min-width: 56px;
   height: 56px;
   border-radius: 12px;
-  font-family: var(--font-numbers);
+  font-family: var(--font-num);
   color: var(--color-ink-soft);
 }
 .lbTop .lbRank {
-  color: var(--color-info);
+  color: var(--color-accent);
 }
 .lbName {
   flex: 1;
@@ -478,7 +478,7 @@
   white-space: nowrap;
 }
 .lbScore {
-  font-family: var(--font-numbers);
+  font-family: var(--font-num);
   font-variant-numeric: tabular-nums;
 }
 .lbFirst {
