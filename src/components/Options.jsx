@@ -1,19 +1,22 @@
 // ============================================================
-//  ✅ مشترك (أي تعديل يمر على مدير المشروع) — أزرار الخيارات
-//  وقت السؤال: الخيار المختار يتلوّن محايد (بدون كشف الصح)، والباقي يتقفل.
-//  بعد الكشف (revealed): الصح أخضر، المختار الغلط أحمر، الباقي باهت.
-//  answer = null (تحدي 2) ← المختار يبقى محايد.
-//  group: 'digits' (تحدي 3) ← صف أرقام 0–9 من اليسار لليمين.
+//  ✅ مشترك (أي تعديل يمر على مدير المشروع) — أزرار الخيارات — حسب فيغما
+//  - كل خيار: النص + حرف (أ/ب/ج) في مربع على اليسار
+//  - قبل الإرسال: المختار حدوده سماوية، ويقدر يغيّر
+//  - بعد الإرسال (sent): الكل يتقفل وعليه 🔒، والمختار يبقى سماوي
+//  - بعد الكشف (revealed): الصح أخضر ✓، المختار الغلط أحمر ✗، الباقي 🔒 باهت
+//  - answer = null (تحدي 2) ← المختار يبقى محايد
+//  - group: 'digits' (تحدي 3) ← صف أرقام 0–9 من اليسار لليمين (بدون حروف)
 // ============================================================
 import { useRef } from 'react';
 import { gsap, useGSAP } from '../lib/gsap';
 import styles from './Options.module.css';
 
-export default function Options({ options, answer, selected, revealed = false, disabled = false, onSelect }) {
+const LETTERS = ['أ', 'ب', 'ج', 'د', 'هـ', 'و'];
+
+export default function Options({ options, answer, selected, sent = false, revealed = false, disabled = false, onSelect }) {
   const root = useRef(null);
   const digits = options.filter((o) => o.group === 'digits');
   const rest = options.filter((o) => o.group !== 'digits');
-  const stack = rest.some((o) => o.label.length > 18); // الطويلة تحت بعض
 
   // هزّة خفيفة للخيار الغلط عند الكشف
   useGSAP(
@@ -26,8 +29,8 @@ export default function Options({ options, answer, selected, revealed = false, d
 
   function state(id) {
     if (!revealed) {
-      if (selected === null) return '';
-      return id === selected ? styles.chosen : styles.dimmed;
+      if (id === selected) return styles.chosen;
+      return sent ? styles.dimmed : '';
     }
     if (answer === null) return id === selected ? styles.neutral : styles.dimmed;
     if (id === answer) return styles.correct;
@@ -35,23 +38,49 @@ export default function Options({ options, answer, selected, revealed = false, d
     return styles.dimmed;
   }
 
-  const btn = (o, extra = '') => (
-    <button
-      key={o.id}
-      type="button"
-      className={`${styles.btn} ${extra} ${state(o.id)}`}
-      disabled={disabled}
-      aria-pressed={selected === o.id}
-      onClick={() => onSelect(o.id)}
-    >
-      {o.label}
-    </button>
-  );
+  function icon(id) {
+    if (revealed && answer !== null && id === answer) return '✓';
+    if (revealed && answer !== null && id === selected) return '✕';
+    if ((sent || revealed) && id !== selected) return '🔒';
+    return null;
+  }
 
   return (
     <div ref={root}>
-      {digits.length > 0 && <div className={styles.digits}>{digits.map((o) => btn(o, styles.digit))}</div>}
-      <div className={`${styles.list} ${stack ? styles.stack : ''}`}>{rest.map((o) => btn(o))}</div>
+      {digits.length > 0 && (
+        <div className={styles.digits}>
+          {digits.map((o) => (
+            <button
+              key={o.id}
+              type="button"
+              className={`${styles.digit} ${state(o.id)} num`}
+              disabled={disabled}
+              aria-pressed={selected === o.id}
+              onClick={() => onSelect(o.id)}
+            >
+              {o.label}
+            </button>
+          ))}
+        </div>
+      )}
+      <div className={styles.list}>
+        {rest.map((o, i) => (
+          <button
+            key={o.id}
+            type="button"
+            className={`${styles.btn} ${state(o.id)}`}
+            disabled={disabled}
+            aria-pressed={selected === o.id}
+            onClick={() => onSelect(o.id)}
+          >
+            <span className={styles.label}>{o.label}</span>
+            <span className={styles.side}>
+              {icon(o.id) && <span className={styles.icon} aria-hidden="true">{icon(o.id)}</span>}
+              <span className={styles.letter} aria-hidden="true">{LETTERS[i]}</span>
+            </span>
+          </button>
+        ))}
+      </div>
     </div>
   );
 }
