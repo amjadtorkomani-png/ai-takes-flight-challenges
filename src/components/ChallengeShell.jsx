@@ -17,11 +17,12 @@
 //  القواعد: يختار ← يقدر يغيّر اختياره ← «أرسل الإجابة» (مرة وحدة، وبعدها يتقفل).
 //  لو خلص الوقت قبل ما يرسل ← ما تنحسب. الجواب الصح ما يظهر إلا في reveal.
 // ============================================================
-import { Suspense, useCallback, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useRef, useState } from 'react';
 import { gsap, useGSAP } from '../lib/gsap';
 import { getChapter } from '../data/challenges';
 import { stages } from '../challenges';
-import Timer from './Timer.jsx';
+// التايمر يتحمّل بس لما فيه وقت (الوضع التعليمي بدون تايمر ما يحمّل Firebase)
+const Timer = lazy(() => import('./Timer.jsx'));
 import Options from './Options.jsx';
 import Feedback from './Feedback.jsx';
 import styles from './ChallengeShell.module.css';
@@ -55,7 +56,11 @@ export default function ChallengeShell({ challenge, index, total, phase, endsAt,
         {!revealed && endsAt && <span className={styles.seconds}><span className="num">{challenge.durationSec}</span> ثانية</span>}
       </header>
 
-      {!revealed && endsAt && <Timer endsAt={endsAt} durationSec={challenge.durationSec} onEnd={handleEnd} />}
+      {!revealed && endsAt && (
+        <Suspense fallback={null}>
+          <Timer endsAt={endsAt} durationSec={challenge.durationSec} onEnd={handleEnd} />
+        </Suspense>
+      )}
 
       <h1 className={styles.title}>{challenge.title}</h1>
       <p className={styles.prompt}>{challenge.prompt}</p>
