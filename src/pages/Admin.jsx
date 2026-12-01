@@ -288,6 +288,8 @@ function RevealView({ challenge, stats }) {
   const noAnswer = challenge.answer === null; // تحدي 2: بدون صح، للنقاش
   const answered = stats?.answered ?? 0;
   const many = challenge.options.length > 5;
+  // الحرف حسب ترتيب الخيار بين الخيارات اللي لها حرف (نفس Options على الجوال: أرقام تحدي 3 بدون حرف)
+  const letterOf = Object.fromEntries(challenge.options.filter((o) => o.group !== 'digits').map((o, i) => [o.id, LETTERS[i]]));
 
   useGSAP(
     () => {
@@ -303,14 +305,14 @@ function RevealView({ challenge, stats }) {
     <div ref={root} className={styles.reveal}>
       <h1 className={styles.revealHead}>{noAnswer ? 'وش رأيكم؟' : challenge.question}</h1>
       <ul className={`${styles.bars} ${many ? styles.barsGrid : ''}`}>
-        {challenge.options.map((o, i) => {
+        {challenge.options.map((o) => {
           const n = stats?.byOption?.[o.id] ?? 0;
           const pct = answered ? Math.round((n / answered) * 100) : 0;
           const correct = !noAnswer && o.id === challenge.answer;
           return (
             <li key={o.id} className={`${styles.bar} ${correct ? styles.barCorrect : ''}`}>
               {/* خانة الحرف دايماً موجودة عشان الأعمدة تتساوى (أرقام تحدي 3 بدون حرف) */}
-              <span className={o.group === 'digits' ? styles.noLetter : styles.letter}>{o.group === 'digits' ? '' : LETTERS[i]}</span>
+              <span className={o.group === 'digits' ? styles.noLetter : styles.letter}>{letterOf[o.id] ?? ''}</span>
               <span className={styles.barLabel}>
                 {o.label}
                 {correct && <span className={styles.check}> ✓</span>}
