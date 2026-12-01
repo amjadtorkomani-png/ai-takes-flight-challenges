@@ -1,6 +1,6 @@
 // ============================================================
-//  ✅ مشترك (أي تعديل يمر على مدير المشروع) — صندوق الشرح بعد كشف الجواب
-//  4 حالات: صح / غلط / ما جاوب / محايد (تحدي 2: answer = null ← feedback.any، بدون نقاط)
+//  ✅ مشترك (أي تعديل يمر على مدير المشروع) — بطاقة الكشف — حسب فيغما (A4 · A4b)
+//  4 حالات: إجابة صحيحة! / إجابة غلط / خلص الوقت / للنقاش (تحدي 2: answer = null، بدون نقاط)
 //  Props: challenge، selected (أو null)، points (أو null لو لسا ما انحسبت)
 // ============================================================
 import { useRef } from 'react';
@@ -13,20 +13,29 @@ export default function Feedback({ challenge, selected, points }) {
 
   const noRightAnswer = challenge.answer === null;
   const variant = noRightAnswer ? 'neutral' : selected === null ? 'missed' : selected === challenge.answer ? 'correct' : 'wrong';
-  const title = { neutral: 'الشرح', missed: 'ما جاوبت ⌛', correct: 'صح ✓', wrong: 'مو بالضبط' }[variant];
+  const { title, icon } = {
+    neutral: { title: 'وش رأيك؟', icon: '💬' },
+    missed: { title: 'خلص الوقت', icon: '⌛' },
+    correct: { title: 'إجابة صحيحة!', icon: '✓' },
+    wrong: { title: 'إجابة غلط', icon: '✕' },
+  }[variant];
   const text = noRightAnswer ? challenge.feedback.any : variant === 'correct' ? challenge.feedback.correct : challenge.feedback.wrong;
+  const shownPoints = noRightAnswer ? null : (points ?? (variant === 'correct' ? null : 0));
 
   return (
     <div ref={box} className={`${styles.box} ${styles[variant]}`} role="status" aria-live="polite">
-      <p className={styles.title}>
-        {title}
-        {!noRightAnswer && points !== null && <span className={styles.points}>+{points} نقطة</span>}
+      <div className={styles.head}>
+        <p className={styles.title}>
+          <span className={styles.icon} aria-hidden="true">{icon}</span>
+          {title}
+        </p>
+        {shownPoints !== null && <span className={`${styles.points} num`}>+{shownPoints}</span>}
+      </div>
+      <p className={styles.answer}>
+        <span className={styles.label}>الجواب</span> {challenge.answerText}
       </p>
-      <p>
-        <strong>الجواب: </strong>
-        {challenge.answerText}
-      </p>
-      <p>{text}</p>
+      <p className={styles.label}>الشرح</p>
+      <p className={styles.text}>{text}</p>
       {noRightAnswer && <p className={styles.note}>هذا السؤال للنقاش — بدون نقاط</p>}
     </div>
   );
