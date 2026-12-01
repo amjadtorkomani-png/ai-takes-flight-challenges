@@ -12,6 +12,7 @@
 //    selected    id الخيار اللي أرسله المتسابق أو null
 //    points      نقاط هذا السؤال (تظهر في reveal) أو null
 //    onSelect    (optionId) => void — تنستدعى مرة وحدة لما يضغط «أرسل الإجابة»
+//    showPoints  false = بدون نقاط في الكشف (الوضع التعليمي /learn). بدون endsAt = بدون تايمر
 //
 //  القواعد: يختار ← يقدر يغيّر اختياره ← «أرسل الإجابة» (مرة وحدة، وبعدها يتقفل).
 //  لو خلص الوقت قبل ما يرسل ← ما تنحسب. الجواب الصح ما يظهر إلا في reveal.
@@ -25,7 +26,7 @@ import Options from './Options.jsx';
 import Feedback from './Feedback.jsx';
 import styles from './ChallengeShell.module.css';
 
-export default function ChallengeShell({ challenge, index, total, phase, endsAt, selected = null, points = null, onSelect }) {
+export default function ChallengeShell({ challenge, index, total, phase, endsAt, selected = null, points = null, showPoints = true, onSelect }) {
   const [timeUp, setTimeUp] = useState(false);
   const [picked, setPicked] = useState(null); // اختيار مبدئي قبل «أرسل الإجابة»
   const root = useRef(null);
@@ -51,7 +52,7 @@ export default function ChallengeShell({ challenge, index, total, phase, endsAt,
           الفصل <span className="num">{chapter?.number}</span> · {chapter?.title} — التحدي <span className="num">{index + 1}</span> من{' '}
           <span className="num">{total}</span>
         </span>
-        {!revealed && <span className={styles.seconds}><span className="num">{challenge.durationSec}</span> ثانية</span>}
+        {!revealed && endsAt && <span className={styles.seconds}><span className="num">{challenge.durationSec}</span> ثانية</span>}
       </header>
 
       {!revealed && endsAt && <Timer endsAt={endsAt} durationSec={challenge.durationSec} onEnd={handleEnd} />}
@@ -83,7 +84,7 @@ export default function ChallengeShell({ challenge, index, total, phase, endsAt,
       )}
       {!revealed && sent && <p className={styles.status}>✓ وصلت إجابتك، انتظر الكشف</p>}
       {!revealed && !sent && timeUp && <p className={`${styles.status} ${styles.late}`}>⌛ خلص الوقت</p>}
-      {revealed && <Feedback challenge={challenge} selected={selected} points={points} />}
+      {revealed && <Feedback challenge={challenge} selected={selected} points={points} showPoints={showPoints} />}
     </article>
   );
 }
