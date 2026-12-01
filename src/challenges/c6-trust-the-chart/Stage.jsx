@@ -23,12 +23,13 @@ export default function Stage({ data: { axis, points, week5Rows }, revealed }) {
     }
   }, { scope: root });
 
+  // فيغما: عند الكشف تبقى النقطة القديمة (حمرا 6.5) وتطلع منها نقطة مصححة (خضرا 8.7)
   useGSAP(() => {
-    gsap.to(auditedPoint.current, {
-      attr: { cy: y(revealed ? corrected : original) },
-      duration: revealed && !window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0.65 : 0,
-      ease: 'power2.inOut',
-    });
+    if (!revealed || !auditedPoint.current) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    gsap.fromTo(auditedPoint.current, { attr: { cy: y(original) } },
+      { attr: { cy: y(corrected) }, duration: reduce ? 0 : 0.65, ease: 'power2.inOut' });
+    gsap.from('[data-label]', { opacity: 0, duration: reduce ? 0 : 0.3, delay: reduce ? 0 : 0.5 });
   }, { scope: root, dependencies: [revealed, original, corrected, axis.yMin, axis.yMax] });
 
   return (
@@ -42,20 +43,29 @@ export default function Stage({ data: { axis, points, week5Rows }, revealed }) {
         <path className={styles.axis} d={`M${plot.left},${plot.top} V${plot.bottom} H${plot.right}`} />
         {points.map(({ week, value }, i) => <g key={week}>
           <text x={x(i)} y={plot.bottom + 16} textAnchor="middle">{week}</text>
-          <circle ref={week === auditWeek ? auditedPoint : null}
-            className={revealed && week === auditWeek ? styles.corrected : styles.point}
-            cx={x(i)} cy={y(value)} r={revealed && week === auditWeek ? 5.7 : 4.3} />
+          <circle className={revealed && week === auditWeek ? styles.original : styles.point}
+            cx={x(i)} cy={y(value)} r={revealed && week === auditWeek ? 5.2 : 4.3} />
         </g>)}
+        {revealed && (() => {
+          const cx = x(points.findIndex((p) => p.week === auditWeek));
+          return <g>
+            <line className={styles.link} x1={cx} x2={cx} y1={y(original)} y2={y(corrected)} />
+            <circle ref={auditedPoint} className={styles.corrected} cx={cx} cy={y(original)} r={5.7} />
+            <text data-label className={styles.correctedLabel} x={cx + 9} y={y(corrected) + 4}>{corrected.toFixed(1)}</text>
+            <text data-label className={styles.originalLabel} x={cx + 9} y={y(original) + 4}>{original}</text>
+          </g>;
+        })()}
         <text x={(plot.left + plot.right) / 2} y="195" textAnchor="middle">{axis.xLabel}</text>
       </svg>
       {revealed && <div className={styles.audit}>
         <table>
           <caption>حساب الأسبوع {auditWeek}</caption>
           <thead><tr><th>الصف</th><th>ساعات التدريب</th></tr></thead>
-          <tbody>{week5Rows.map((value, i) => <tr key={i}><td>{i + 1}</td><td>{value ?? 'صف ممسوح'}</td></tr>)}</tbody>
+          <tbody>{week5Rows.map((value, i) => <tr key={i} className={value == null ? styles.erasedRow : undefined}>
+            <td>{i + 1}</td><td>{value ?? 'صف ممسوح'}</td></tr>)}</tbody>
         </table>
-        <p>المعروض <bdi>{total} ÷ {week5Rows.length} = {original}</bdi></p>
-        <p><strong>بعد التصحيح <bdi>{total} ÷ {rows.length} ≈ {corrected.toFixed(1)}</bdi></strong></p>
+        <p className={styles.wrongCalc}><span aria-label="غلط">✗</span> المعروض <bdi>{total} ÷ {week5Rows.length} = {original}</bdi></p>
+        <p className={styles.rightCalc}><span aria-label="صح">✓</span> <strong>بعد التصحيح <bdi>{total} ÷ {rows.length} ≈ {corrected.toFixed(1)}</bdi></strong></p>
       </div>}
     </div>
   );
