@@ -1,73 +1,129 @@
+/* الخيارات — حسب فيغما: بطاقة داكنة + حرف في مربع على اليسار */
 .list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.stack {
-  flex-direction: column;
-  align-items: stretch;
-}
-
-.digits {
   display: grid;
-  grid-template-columns: repeat(10, 1fr);
-  direction: ltr; /* 0 → 9 من اليسار مثل التصميم */
-  gap: 4px;
-  margin-bottom: 8px;
+  gap: var(--space-2);
 }
 
 .btn {
-  min-height: 44px; /* مناسب للمس */
-  padding: 8px 16px;
-  border: 1.5px solid var(--color-ink, #111827);
-  border-radius: 999px;
-  background: var(--color-surface, #fff);
-  color: inherit;
-  font: inherit;
-  font-weight: 500;
-  cursor: pointer;
-  transition: background 0.15s, border-color 0.15s, opacity 0.15s;
-}
-.stack .btn {
-  border-radius: 8px;
+  --tone: var(--color-line-strong);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: var(--tap-comfort);
+  padding: var(--space-2) var(--space-4) var(--space-2) var(--space-2);
+  border: 1.5px solid var(--tone);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-weight: 700;
+  font-size: 0.98rem;
   text-align: start;
-}
-.digit {
-  min-width: 0;
-  padding: 2px 0;
-  border-radius: 6px;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, opacity 0.15s;
 }
 .btn:hover:not(:disabled) {
-  background: var(--color-brand-soft, #e8f3ec);
+  border-color: var(--color-accent);
 }
-.btn:focus-visible {
-  outline: 3px solid var(--color-brand, #0b7a3e);
+.btn:focus-visible,
+.digit:focus-visible {
+  outline: 3px solid var(--color-accent);
   outline-offset: 2px;
 }
 .btn:disabled {
   cursor: default;
 }
 
+.label {
+  flex: 1;
+  line-height: 1.4;
+}
+.side {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex: none;
+}
+.letter {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: var(--color-neutral-bg);
+  color: var(--color-ink-soft);
+  font-weight: 800;
+  font-size: 0.9rem;
+}
+.icon {
+  font-size: 0.85rem;
+  color: var(--color-ink-faint);
+}
+
+/* المختار (قبل الكشف) */
+.chosen {
+  --tone: var(--color-accent);
+  background: rgb(0 210 255 / 0.08);
+}
+.chosen .letter {
+  background: var(--color-accent);
+  color: var(--color-on-state);
+}
+
+/* بعد الكشف */
 .correct {
-  background: var(--color-correct-bg, #e8f3ec);
-  border-color: var(--color-correct, #0b7a3e);
-  color: var(--color-correct, #0b7a3e);
+  --tone: var(--color-correct);
+  background: var(--color-correct-bg);
+}
+.correct .letter {
+  background: var(--color-correct);
+  color: var(--color-on-state);
+}
+.correct .icon {
+  color: var(--color-correct);
+  font-weight: 800;
 }
 .wrong {
-  background: var(--color-wrong-bg, #fdecea);
-  border-color: var(--color-wrong, #d64933);
-  color: var(--color-wrong, #d64933);
+  --tone: var(--color-wrong);
+  background: var(--color-wrong-bg);
+}
+.wrong .letter {
+  background: var(--color-wrong);
+  color: var(--color-on-state);
+}
+.wrong .icon {
+  color: var(--color-wrong);
+  font-weight: 800;
 }
 .neutral {
-  background: var(--color-neutral-bg, #f1f5f9);
-  border-color: var(--color-ink-soft, #4b5563);
+  --tone: var(--color-neutral);
+  background: var(--color-neutral-bg);
 }
 .dimmed {
-  opacity: 0.45;
+  opacity: 0.55;
 }
-/* وقت السؤال: اختياري (بدون كشف الصح) */
-.chosen {
-  background: var(--color-ink, #111827);
-  border-color: var(--color-ink, #111827);
-  color: #fff;
+
+/* تحدي 3: صف الأرقام 0 → 9 من اليسار */
+.digits {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  direction: ltr;
+  gap: var(--space-1);
+  margin-bottom: var(--space-2);
+}
+.digit {
+  --tone: var(--color-line-strong);
+  min-height: var(--tap-min);
+  padding: 0;
+  border: 1.5px solid var(--tone);
+  border-radius: 10px;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-weight: 700;
+  font-size: 1.05rem;
+  cursor: pointer;
+}
+.digit:disabled {
+  cursor: default;
 }
