@@ -3,7 +3,7 @@
 //  التصميم: Figma ← Screens ← C · التحديات 1–3 ← «c2 · default (lights off)» و «c2 · revealed»
 //  المحتوى (النصوص والأرقام): src/data/challenges.js
 //
-//  المشهد (gsap.timeline، يخلص خلال ~4.5 ثانية):
+//  المشهد (gsap.timeline، يخلص خلال ~4.2 ثانية):
 //    الأنوار تطفي ← كبينة 24 تنفتح ← تتقفل بهدوء  (data.sequence)
 //  زر «شوف مرة ثانية» يعيد المشهد (يتقفل مع locked).
 //  revealed ← الأنوار ترجع + بطاقتين: الركاب (data.passengers) والمضيفين (data.crew).
@@ -18,8 +18,12 @@ import styles from './Stage.module.css';
 const reducedMotion = () =>
   typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
-// رقم الصف يجي من نص القصة في data.js («انفتحت كبينة صف 24…») عشان ما نكتبه هنا
-const rowFrom = (text) => Number(text?.match(/\d+/)?.[0]) || null;
+// أسماء البطاقتين في الكشف — data.js ما فيه حقل لها (الأرقام نفسها من data)
+const LABELS = { passengers: 'راكب', crew: 'مضيفين' };
+
+// رقم الصف يجي من نص القصة في data.js («…كبينة صف 24…»).
+// لو النص ما فيه «صف N» ← null، والمشهد يشتغل بكبائن بدون أرقام وبدون تمييز.
+const rowFrom = (text) => Number(text?.match(/صف\s*(\d+)/)?.[1]) || null;
 
 // 3 صفوف × (3 مقاعد + ممر + 3 مقاعد) — شكل فقط، بدون أشخاص
 const SEATS = Array.from({ length: 21 }, (_, i) => i % 7 !== 3);
@@ -29,8 +33,7 @@ export default function Stage({ challenge, data, locked, revealed }) {
   const scene = useRef(null); // التايملاين الحالي (عشان «شوف مرة ثانية»)
 
   const target = rowFrom(challenge.prompt);
-  const bins = target ? [target - 2, target - 1, target, target + 1, target + 2] : [];
-  const total = data.passengers + data.crew;
+  const bins = target ? [target - 2, target - 1, target, target + 1, target + 2] : [null, null, null, null, null];
 
   useGSAP(
     () => {
@@ -80,17 +83,19 @@ export default function Stage({ challenge, data, locked, revealed }) {
         </div>
 
         <div className={styles.bins}>
-          {bins.map((n) => (
-            <div key={n} className={styles.binCol}>
+          {bins.map((n, i) => (
+            <div key={i} className={styles.binCol}>
               <div className={styles.bin}>
-                {n === target && (
+                {target && n === target && (
                   <>
                     <span className={styles.ring} data-ring />
                     <span className={styles.lid} data-lid />
                   </>
                 )}
               </div>
-              <span className={n === target ? `${styles.binNum} ${styles.targetNum}` : styles.binNum}>{n}</span>
+              {n !== null && (
+                <span className={n === target ? `${styles.binNum} ${styles.targetNum}` : styles.binNum}>{n}</span>
+              )}
             </div>
           ))}
         </div>
@@ -111,18 +116,15 @@ export default function Stage({ challenge, data, locked, revealed }) {
               <strong className={`${styles.num} ${styles.numPassengers}`} data-count={data.passengers}>
                 {data.passengers}
               </strong>
-              <span>راكب</span>
+              <span>{LABELS.passengers}</span>
             </div>
             <div className={styles.stat} data-stat>
               <strong className={`${styles.num} ${styles.numCrew}`} data-count={data.crew}>
                 {data.crew}
               </strong>
-              <span>مضيفين</span>
+              <span>{LABELS.crew}</span>
             </div>
           </div>
-          <p className={styles.note} data-stat>
-            <span className={styles.total}>{total}</span> شخص ممكن يكون فتحها — ما فيه طريقة نعرف
-          </p>
         </div>
       ) : (
         <button type="button" className={styles.replay} onClick={replay} disabled={locked}>
