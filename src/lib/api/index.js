@@ -10,10 +10,12 @@
 //  وترجع دالة unsubscribe لازم تستدعيها عند الخروج (مثلاً في cleanup حق useEffect).
 // ============================================================
 import * as mock from './mock.js';
-import * as remote from './remote.js';
 
 const MODE = import.meta.env.VITE_API_MODE || 'mock';
-const impl = MODE === 'remote' ? remote : mock;
+// remote.js (Firebase) يتحمّل بس في وضع remote:
+//  - في mock ما يشتغل Firebase أصلاً ← ما يحتاج مفاتيح، والموقع ما يطيح لو .env.local ناقص
+//  - ونسخة mock أخف (بدون مكتبة Firebase)
+const impl = MODE === 'remote' ? await import('./remote.js') : mock;
 
 /**
  * @typedef {'lobby'|'question'|'reveal'|'leaderboard'|'ended'} GameStatus
