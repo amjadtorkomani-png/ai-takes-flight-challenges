@@ -1,31 +1,38 @@
-// ============================================================
-//  👤 أحمد — c5-who-erased-name
-//  التصميم المرجعي: docs/reference/AI-Takes-Flight-Challenges__.pdf (صفحة 6)
-//  المحتوى (النصوص والأرقام): src/data/challenges.js — لا تكتب نصوص هنا
-//
-//  Props (من ChallengeShell):
-//    challenge  التحدي كامل
-//    data       challenge.data — بيانات المحاكاة
-//    locked     true لما ينقفل التفاعل (جاوب، أو خلص الوقت، أو انكشف الجواب) ← وقّف السحب/الأزرار
-//    revealed   true بعد ما الأدمن يكشف الجواب ← اعرض الشرح البصري (مثل كشف نقطة أسبوع 5)
-//    selected   id الخيار اللي اختاره المتسابق أو null
-//
-//  ⏱️ وضع المسابقة: عند المتسابق durationSec ثانية بس (data.js) — خلّ المحاكاة سريعة وواضحة.
-//  للتجربة: npm run dev ثم افتح /#/dev/c/<رقم التحدي> (فيها أزرار تبدّل بين السؤال والكشف)
-//
-//  المطلوب:
-//   - كرت الملف بعنوان data.fileTitle
-//   - سطر لكل data.editors (القسم + الاسم)
-//   - زر «احفظ مرة ثانية»: عشوائياً مين حفظ آخر واحد ← ✓ موجود / ✕ اختفى
-//   - زر «من جديد ↺» يرجّع الحالة
-//
-//  GSAP: import { gsap, useGSAP } from '../../lib/gsap'  ← useGSAP مع scope: root
-// ============================================================
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
+import { gsap, useGSAP } from '../../lib/gsap';
 import styles from './Stage.module.css';
 
-export default function Stage({ challenge, data, locked, revealed, selected }) {
+export default function Stage({ data: { fileTitle, editors }, locked }) {
   const root = useRef(null);
+  const [remaining, setRemaining] = useState(null);
+  const { contextSafe } = useGSAP({ scope: root });
 
-  return <div ref={root} className={styles.stage}>{/* TODO */}</div>;
+  const save = contextSafe(() => {
+    if (locked) return;
+    setRemaining(Math.floor(Math.random() * editors.length));
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      gsap.fromTo(root.current.querySelector('ul'), { opacity: 0.55 }, { opacity: 1, duration: 0.22, overwrite: true });
+    }
+  });
+
+  return (
+    <div ref={root} className={styles.file}>
+      <strong className={styles.title}><span className={styles.fileIcon} aria-hidden="true" />{fileTitle}</strong>
+      <ul className={styles.rows} aria-live="polite" aria-atomic="true">
+        {editors.map(({ dept, verb, name }, i) => (
+          <li key={dept} className={remaining !== null && remaining !== i ? styles.erased : undefined}>
+            <span>{dept} {verb}: <b>{name}</b></span>
+            {remaining !== null && <span className={`${styles.pill} ${remaining === i ? styles.kept : styles.gone}`}>
+              {remaining === i ? '✓ موجود' : '✕ مُسح'}
+            </span>}
+          </li>
+        ))}
+      </ul>
+      <div className={styles.actions}>
+        <button type="button" onClick={save} disabled={locked}>احفظ مرة ثانية</button>
+        <button type="button" onClick={() => setRemaining(null)} disabled={locked || remaining === null}>من جديد ↺</button>
+      </div>
+      <small className={styles.hint}>ما يظهر في الملف مين مسح ولا متى</small>
+    </div>
+  );
 }
