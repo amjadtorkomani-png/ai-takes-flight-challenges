@@ -1,6 +1,6 @@
 .stage {
   padding: 12px 0 4px;
-  border-block: 1px solid var(--color-line);
+  border-block: 1px dashed color-mix(in srgb, var(--color-line) 78%, var(--color-brand));
   font-variant-numeric: tabular-nums;
 }
 
@@ -8,7 +8,8 @@
   display: block;
   text-align: center;
   color: var(--color-ink);
-  font-size: 1.2rem;
+  color: var(--color-ink);
+  font-size: 1.3rem;
   font-weight: 700;
 }
 
@@ -29,20 +30,20 @@
 }
 
 .label { color: var(--color-ink-soft); }
-.row[aria-current="step"] .label { color: var(--color-ink); font-weight: 700; }
+.row[aria-current="step"] .label { color: var(--color-brand); font-weight: 700; }
 
 .bar {
   display: block;
   height: 13px;
   overflow: hidden;
-  border-radius: 4px;
+  border-radius: 2px;
   background: var(--bar-off);
 }
 
 .fill {
   display: block;
   height: 100%;
-  background: var(--bar-on);
+  background: color-mix(in srgb, var(--bar-on) 76%, var(--color-ink-soft));
   transform-origin: right center;
   transform: scaleX(0);
 }
