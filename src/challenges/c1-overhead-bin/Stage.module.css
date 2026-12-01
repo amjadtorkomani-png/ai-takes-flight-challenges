@@ -1,5 +1,176 @@
-/* أنماط c1-overhead-bin — CSS Modules: أسماء الكلاسات هنا ما تتعارض مع باقي التحديات.
-   الألوان من src/styles/tokens.css فقط (قسم «تحدي 1»): --bag-blue / --bag-orange / --bag-purple / --bag-teal ، --bin-bg ، --color-accent
-   مثال:  background: var(--color-surface);   ← لا تكتب #hex هنا */
 .stage {
+  display: grid;
+  gap: 12px;
+  direction: rtl;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.rowLabel {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 0 3px 3px;
+  font-size: .93rem;
+}
+
+/* فيغما: «كرسيك هنا» شارة سماوية */
+.seat {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 1px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  color: var(--color-on-state);
+  font-size: .75rem;
+  font-weight: 700;
+}
+
+.seat::before {
+  content: '';
+  width: 11px;
+  height: 9px;
+  border-left: 3px solid currentColor;
+  border-bottom: 3px solid currentColor;
+  border-radius: 1px 0 2px 4px;
+  transform: skewX(8deg);
+}
+
+/* فيغما: كبينة داكنة بحد خفيف */
+.rack {
+  padding: 3px;
+  border: 1.5px solid var(--color-line-strong);
+  border-radius: 10px;
+  background: var(--bin-bg);
+}
+
+.bin[data-revealed] .rack {
+  border-color: var(--color-correct);
+  background: var(--color-correct-bg);
+}
+
+.track {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--slots), minmax(0, 1fr));
+  height: 46px;
+}
+
+.cell {
+  margin: 2px 1px;
+  border: 1px dashed color-mix(in srgb, var(--color-ink-faint) 45%, transparent);
+  border-radius: 4px;
+}
+
+.piece, .gap, .stowed {
+  position: absolute;
+  top: 0;
+  height: 100%;
+}
+
+.piece, .travellerBag, .stowed {
+  display: block;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.piece, .travellerBag {
+  touch-action: none;
+  cursor: grab;
+}
+
+.piece:disabled, .travellerBag[data-frozen] { cursor: default; }
+.piece:enabled:active, .travellerBag:active { cursor: grabbing; }
+.piece:focus-visible, .gap:focus-visible {
+  z-index: 2;
+  outline: 2px solid var(--color-ink);
+  outline-offset: 1px;
+  border-radius: 7px;
+}
+
+/* Inset the artwork, keeping the full slot height as the drag target.
+   فيغما: الشنط موحّدة — لون داكن وحد فاتح بس */
+.case {
+  position: absolute;
+  inset: 2px 1.5px;
+  border-radius: 7px;
+  border: 1.5px solid var(--bag-outline);
+  background: var(--case-color);
+  pointer-events: none;
+}
+
+.handle {
+  position: absolute;
+  width: min(30%, 21px);
+  height: 5px;
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 3px;
+  border: 1.5px solid var(--bag-outline);
+  background: transparent;
+}
+
+
+
+.gap {
+  direction: rtl;
+  border: 2px dashed var(--color-brand);
+  border-radius: 7px;
+  color: var(--color-ink);
+  background: var(--color-brand-soft);
+  font: 700 .75rem/1.1 var(--font-body);
+  cursor: pointer;
+}
+
+.dock {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px dashed var(--color-line-strong);
+  padding: 8px 2px 0;
+  min-height: 54px;
+}
+
+.dock strong, .dock small { display: block; }
+.dock strong { font-size: .91rem; }
+.dock small { color: var(--color-ink-soft); font-size: .79rem; }
+.travellerBag {
+  position: relative;
+  flex: 0 0 calc((100% - 10px) / 4);
+  height: 46px;
+  z-index: 3;
+}
+
+/* فيغما: شنطتك = مكان متقطع أخضر، وعند الكشف تصير صفرا */
+.personal {
+  --case-color: var(--color-correct-bg);
+  --bag-outline: var(--color-correct);
+  border-style: dashed;
+}
+.stage[data-revealed] .stowed .personal {
+  --case-color: var(--bag-mine);
+  --bag-outline: var(--bag-mine);
+  border-style: solid;
+}
+.stage[data-revealed] .stowed .personal .handle { border-color: var(--color-on-brand); }
+
+.revealNote {
+  margin: 0;
+  color: var(--color-correct);
+  font-size: .85rem;
+  font-weight: 700;
+}
+.tag {
+  position: absolute;
+  top: 8px;
+  right: 14%;
+  width: 8px;
+  height: 15px;
+  background: var(--bag-outline);
+  border-radius: 3px 3px 1px 1px;
+  transform: rotate(-15deg);
 }
