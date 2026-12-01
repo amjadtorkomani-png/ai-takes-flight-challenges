@@ -179,11 +179,12 @@ export default function Stage({ challenge, data, locked, revealed }) {
   }, { scope: root, dependencies: [frozen], revertOnUpdate: true });
 
   return (
-    <div ref={root} className={styles.stage}>
+    <div ref={root} className={styles.stage} data-revealed={revealed || undefined}>
       {data.bins.map((bin) => <Bin key={bin.row} bin={bin} label={rowLabel(bin.row)}
         seat={data.seatRow === bin.row} bagSize={data.myBagSize} frozen={frozen}
         placed={placed?.row === bin.row ? placed : null}
         revealedRow={revealed && challenge.answer === `r${bin.row}`} onPlace={place} />)}
+      {revealed && <p className={styles.revealNote}>✓ {challenge.answerText}</p>}
       <div className={styles.dock} aria-live="polite">
         {!placed && <span ref={personalBag} role="img" aria-label="شنطتك"
           className={styles.travellerBag} data-frozen={locked || undefined}><Suitcase personal /></span>}
