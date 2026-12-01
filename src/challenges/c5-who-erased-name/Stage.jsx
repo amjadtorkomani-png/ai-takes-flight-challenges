@@ -17,13 +17,13 @@ export default function Stage({ data: { fileTitle, editors }, locked }) {
 
   return (
     <div ref={root} className={styles.file}>
-      <strong className={styles.title}>{fileTitle}</strong>
+      <strong className={styles.title}><span className={styles.fileIcon} aria-hidden="true" />{fileTitle}</strong>
       <ul className={styles.rows} aria-live="polite" aria-atomic="true">
         {editors.map(({ dept, verb, name }, i) => (
-          <li key={dept}>
+          <li key={dept} className={remaining !== null && remaining !== i ? styles.erased : undefined}>
             <span>{dept} {verb}: <b>{name}</b></span>
-            {remaining !== null && <span className={remaining === i ? styles.kept : styles.gone}>
-              {remaining === i ? '✓ موجود' : '✕ اختفى'}
+            {remaining !== null && <span className={`${styles.pill} ${remaining === i ? styles.kept : styles.gone}`}>
+              {remaining === i ? '✓ موجود' : '✕ مُسح'}
             </span>}
           </li>
         ))}
@@ -32,6 +32,7 @@ export default function Stage({ data: { fileTitle, editors }, locked }) {
         <button type="button" onClick={save} disabled={locked}>احفظ مرة ثانية</button>
         <button type="button" onClick={() => setRemaining(null)} disabled={locked || remaining === null}>من جديد ↺</button>
       </div>
+      <small className={styles.hint}>ما يظهر في الملف مين مسح ولا متى</small>
     </div>
   );
 }
