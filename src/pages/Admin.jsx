@@ -19,6 +19,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { CHALLENGES, CHAPTERS } from '../data/challenges';
 import { api } from '../lib/api';
 import { gsap, useGSAP } from '../lib/gsap';
+import QRCode from 'qrcode';
 import Timer from '../components/Timer.jsx';
 import AdminLogin from './AdminLogin.jsx';
 import { fmt, Logo, Podium, reducedMotion } from './GameParts.jsx';
@@ -204,6 +205,7 @@ function LobbyView({ players }) {
         </ul>
       </div>
       <div className={styles.joinCard}>
+        <JoinQr url={joinUrl} />
         <span className={styles.joinLabel}>رابط الدخول</span>
         <span className={styles.joinUrl} dir="ltr">
           {joinUrl.replace(/^https?:\/\//, '')}
@@ -211,6 +213,22 @@ function LobbyView({ players }) {
       </div>
     </div>
   );
+}
+
+/** رمز QR لرابط الدخول (الحضور يصوّرونه من الشاشة). لو فشل التوليد يبقى الرابط المكتوب تحته */
+function JoinQr({ url }) {
+  const [src, setSrc] = useState(null);
+  useEffect(() => {
+    let alive = true;
+    QRCode.toDataURL(url, { margin: 1, width: 600, errorCorrectionLevel: 'M' })
+      .then((data) => alive && setSrc(data))
+      .catch(() => alive && setSrc(null));
+    return () => {
+      alive = false;
+    };
+  }, [url]);
+  if (!src) return null;
+  return <img className={styles.qr} src={src} alt="رمز QR لرابط دخول المسابقة" />;
 }
 
 function Chip({ name }) {
@@ -236,12 +254,31 @@ function QuestionView({ game, challenge, stats, players, onTimeUp }) {
       <p className={styles.qTitle}>{challenge.title}</p>
       <h1 className={styles.qText}>{challenge.question}</h1>
       <div className={styles.bigTimer}>
+        <Clock endsAt={game.endsAt} />
         <Timer endsAt={game.endsAt} durationSec={game.durationSec ?? challenge.durationSec} onEnd={onTimeUp} size="lg" />
       </div>
       <p className={styles.answered}>
         جاوب <b>{fmt(stats?.answered ?? 0)}</b> من {fmt(stats?.players ?? players)}
       </p>
     </div>
+  );
+}
+
+/** رقم التايمر بصيغة Figma «00:24» — نفس حساب Timer (ساعة السيرفر). Timer الجاهز يبقى للشريط و onEnd */
+function Clock({ endsAt }) {
+  const [left, setLeft] = useState(() => Math.max(0, endsAt - api.serverNow()));
+  useEffect(() => {
+    const tick = () => setLeft(Math.max(0, endsAt - api.serverNow()));
+    tick();
+    const t = setInterval(tick, 200);
+    return () => clearInterval(t);
+  }, [endsAt]);
+  const sec = Math.ceil(left / 1000);
+  const text = `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
+  return (
+    <span className={`${styles.clock} ${sec <= 5 && sec > 0 ? styles.clockUrgent : ''}`} dir="ltr" aria-hidden="true">
+      {text}
+    </span>
   );
 }
 

@@ -249,11 +249,18 @@
   align-items: center;
   gap: 8px;
   width: 380px;
-  padding: 32px 28px;
+  padding: 28px;
   border-radius: 24px;
   background: var(--color-ink);
   color: var(--color-on-brand);
   text-align: center;
+}
+.qr {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  image-rendering: pixelated; /* حواف حادة عشان الجوال يقرأه من بعيد */
 }
 .joinLabel {
   font-size: 1.75rem;
@@ -298,10 +305,22 @@
   flex-direction: column;
   gap: 12px;
 }
+/* رقم Timer الجاهز («24») مخفي، ومكانه .clock بصيغة «00:24» مثل Figma */
 .bigTimer [role='timer'] > span {
+  display: none;
+}
+.clock {
+  display: block;
+  margin-block-end: 12px;
   font-family: var(--font-numbers);
   font-size: clamp(8rem, 26vh, 17rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
   line-height: 1;
+  color: var(--color-info);
+}
+.clockUrgent {
+  color: var(--color-wrong);
 }
 .bigTimer [role='timer'] > div {
   width: 100%;
@@ -547,7 +566,7 @@
   display: grid;
   place-items: center;
   padding: 24px;
-  background: var(--night-overlay);
+  background: var(--color-overlay);
 }
 .dialog {
   width: min(720px, 100%);

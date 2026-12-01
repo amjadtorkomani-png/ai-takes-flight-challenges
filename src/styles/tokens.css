@@ -33,6 +33,7 @@
   --color-info: #00d2ff;                   /* [color/accent] السماوي: السطر الصغير فوق العنوان «مسابقة AI Takes Flight» */
   --color-ink-faint: #8a81a6;              /* [color/text-faint] نص باهت: النص داخل الحقل الفاضي، عدّاد الأحرف، الزر المقفل */
   --color-line-strong: rgb(205 220 41 / 0.35); /* [color/border-strong] حد أوضح */
+  --color-overlay: rgb(11 7 25 / 0.8);     /* جديد (FE-02): الطبقة الداكنة ورا النوافذ المنبثقة (تأكيد التصفير) — نفس --color-bg بشفافية */
 
   /* ───────── حالات الإجابة (الخيارات + صندوق الشرح) ───────── */
   /* القيم من Figma ← صفحة Tokens (Answer states) */
