@@ -1,8 +1,9 @@
 .file {
   padding: 16px;
-  border-radius: 12px;
-  background: var(--terminal-bg);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--terminal-bg) 84%, var(--bag-teal));
   color: var(--terminal-ink);
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--color-line) 76%, var(--color-brand));
 }
 .title { display: block; padding-bottom: 8px; border-bottom: 1px solid color-mix(in srgb, var(--terminal-ink) 25%, transparent); }
 .rows { display: grid; gap: 6px; padding: 0; margin: 12px 0 16px; list-style: none; }
@@ -11,8 +12,8 @@
 .gone { color: color-mix(in srgb, var(--color-wrong) 58%, var(--terminal-ink)); }
 .actions { display: flex; gap: 8px; flex-wrap: wrap; }
 .actions button {
-  min-height: 44px; padding: 4px 16px; border-radius: 24px; border: 1px solid var(--terminal-ink);
-  background: var(--terminal-ink); color: var(--terminal-bg); font: inherit; cursor: pointer;
+  min-height: 44px; padding: 4px 16px; border-radius: 5px; border: 1px solid var(--terminal-ink);
+  background: var(--terminal-ink); color: var(--terminal-bg); font: inherit; font-weight: 700; cursor: pointer;
 }
 .actions button + button { color: var(--terminal-ink); background: transparent; }
 .actions button:disabled { opacity: .55; cursor: default; }
