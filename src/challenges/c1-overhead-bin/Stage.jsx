@@ -21,7 +21,9 @@ function limits(bags, i, slots) {
 }
 
 function slotStyle(slot, size, slots) {
-  return { left: `${100 * slot / slots}%`, width: `${100 * size / slots}%` };
+  // Draggable restores inline left on cleanup. Keep the committed slot in a
+  // separate CSS property so cleanup cannot undo React's latest placement.
+  return { '--slot-left': `${100 * slot / slots}%`, left: 'var(--slot-left)', width: `${100 * size / slots}%` };
 }
 
 function Suitcase({ personal = false }) {
@@ -71,7 +73,7 @@ function Bin({ bin, label, seat, bagSize, frozen, placed, revealedRow, onPlace }
         },
         onDragEnd() {
           if (!active) return;
-          const step = Math.round(this.x / cellWidth);
+          const step = Math.sign(this.x) * Math.round(Math.abs(this.x) / cellWidth);
           gsap.set(node, { x: 0 });
           move(i, step);
         },
