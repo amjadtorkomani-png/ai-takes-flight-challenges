@@ -200,3 +200,52 @@
   color: var(--color-ink-faint);
   line-height: 1.7;
 }
+
+/* ── صفحة القصة (قبل التحدي) ── */
+.story {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding-top: var(--space-7);
+}
+.story .badge {
+  align-self: flex-start;
+}
+.storyLead {
+  margin: 0;
+  font-size: 1.45rem;
+  font-weight: 800;
+  line-height: 1.7;
+}
+.storyNote {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border: 1.5px dashed var(--color-accent);
+  border-radius: var(--radius-sm);
+  color: var(--color-accent);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+/* ── أزرار ثانوية ── */
+.secondary {
+  min-height: var(--tap-min);
+  margin-top: var(--space-2);
+  border: 1.5px solid var(--color-line-strong);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-ink);
+  font-weight: 700;
+  cursor: pointer;
+}
+.textLink {
+  align-self: center;
+  color: var(--color-ink-faint);
+  font-size: 0.85rem;
+}
+.waitNote {
+  margin: var(--space-2) 0 0;
+  text-align: center;
+  color: var(--color-accent);
+  font-weight: 700;
+}

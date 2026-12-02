@@ -84,3 +84,16 @@
   border-color: var(--color-wrong);
   color: var(--color-wrong);
 }
+
+/* الوضع الفردي (تحدي 1): لو علق المتسابق */
+.skip {
+  display: block;
+  margin: var(--space-4) auto 0;
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  background: none;
+  color: var(--color-ink-faint);
+  font-size: 0.85rem;
+  text-decoration: underline;
+  cursor: pointer;
+}

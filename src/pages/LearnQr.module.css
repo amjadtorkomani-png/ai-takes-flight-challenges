@@ -1,0 +1,106 @@
+/* صفحة QR الفصول — للبروجكتر: خط كبير وQR كبير */
+.page {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding: var(--space-5) clamp(16px, 5vw, 64px);
+}
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+.tabs {
+  display: flex;
+  gap: var(--space-2);
+}
+.tabs button {
+  min-height: var(--tap-min);
+  padding: 0 var(--space-5);
+  border: 1.5px solid var(--color-line-strong);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-ink-soft);
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+}
+.tabs .active {
+  border-color: var(--color-brand);
+  background: var(--color-brand);
+  color: var(--color-on-brand);
+}
+.body {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(24px, 5vw, 80px);
+}
+.eyebrow {
+  margin: 0;
+  color: var(--color-accent);
+  font-weight: 700;
+  font-size: clamp(1rem, 2vw, 1.6rem);
+}
+.title {
+  margin: var(--space-1) 0 var(--space-4);
+  font-size: clamp(2.2rem, 6vw, 5rem);
+  font-weight: 800;
+  line-height: 1.15;
+}
+.list {
+  margin: 0 0 var(--space-5);
+  padding-inline-start: 1.2em;
+  font-size: clamp(1.1rem, 2.4vw, 2rem);
+  color: var(--color-ink-soft);
+  line-height: 1.6;
+}
+.cta {
+  margin: 0;
+  font-size: clamp(1rem, 2vw, 1.6rem);
+  font-weight: 700;
+}
+.url {
+  margin: var(--space-2) 0 0;
+  color: var(--color-ink-faint);
+  font-family: var(--font-num);
+  font-size: clamp(0.85rem, 1.5vw, 1.2rem);
+  text-align: start;
+}
+.qrBox {
+  display: grid;
+  place-items: center;
+  width: clamp(220px, 32vw, 480px);
+  aspect-ratio: 1;
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background: #fff;
+}
+.qr {
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
+.back {
+  align-self: center;
+  color: var(--color-ink-faint);
+  font-size: 0.9rem;
+}
+@media (max-width: 720px) {
+  .body {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+  .list {
+    list-style: none;
+    padding: 0;
+  }
+  .url {
+    text-align: center;
+  }
+}

@@ -174,3 +174,21 @@
   border-radius: 3px 3px 1px 1px;
   transform: rotate(-15deg);
 }
+
+/* مقعد بين كبينتين (الوضع الفردي: صف 28) */
+.seatLine {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 2px 3px;
+  color: var(--color-accent);
+  font-size: .8rem;
+  font-weight: 700;
+}
+.seatLine::after {
+  content: '';
+  flex: 1;
+  border-top: 1.5px dashed var(--color-accent);
+  opacity: .5;
+}

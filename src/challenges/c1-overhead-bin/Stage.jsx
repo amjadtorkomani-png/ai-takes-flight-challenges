@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { Fragment, useRef, useState } from 'react';
 import { Draggable, gsap, useGSAP } from '../../lib/gsap';
 import styles from './Stage.module.css';
 
@@ -132,7 +132,8 @@ function Bin({ bin, label, seat, bagSize, frozen, placed, revealedRow, onPlace }
   );
 }
 
-export default function Stage({ challenge, data, locked, revealed }) {
+// onAnswer (اختياري — الوضع الفردي): يستلم 'r24' مثلاً لما المتسابق يحط شنطته، بدل الاختيارات
+export default function Stage({ challenge, data, locked, revealed, onAnswer }) {
   const root = useRef(null);
   const personalBag = useRef(null);
   const [placed, setPlaced] = useState(null);
@@ -141,8 +142,12 @@ export default function Stage({ challenge, data, locked, revealed }) {
   const frozen = locked || placed !== null;
 
   function place(row, slot) {
-    if (!frozen) setPlaced({ row, slot });
+    if (frozen) return;
+    setPlaced({ row, slot });
+    onAnswer?.(`r${row}`);
   }
+  // مقعد مو فوق أي كبينة (مثلاً صف 28): سطر «كرسيك هنا» بين الكبائن في مكانه
+  const seatBetween = !data.bins.some((b) => b.row === data.seatRow);
 
   useGSAP((context, contextSafe) => {
     if (frozen) return;
@@ -180,17 +185,21 @@ export default function Stage({ challenge, data, locked, revealed }) {
 
   return (
     <div ref={root} className={styles.stage} data-revealed={revealed || undefined}>
-      {data.bins.map((bin) => <Bin key={bin.row} bin={bin} label={rowLabel(bin.row)}
-        seat={data.seatRow === bin.row} bagSize={data.myBagSize} frozen={frozen}
-        placed={placed?.row === bin.row ? placed : null}
-        revealedRow={revealed && challenge.answer === `r${bin.row}`} onPlace={place} />)}
+      {data.bins.map((bin, i) => <Fragment key={bin.row}>
+        {seatBetween && bin.row < data.seatRow && (i === 0 || data.bins[i - 1].row > data.seatRow) &&
+          <p className={styles.seatLine}><span className={styles.seat}>كرسيك هنا</span> صف {data.seatRow}</p>}
+        <Bin bin={bin} label={rowLabel(bin.row)}
+          seat={data.seatRow === bin.row} bagSize={data.myBagSize} frozen={frozen}
+          placed={placed?.row === bin.row ? placed : null}
+          revealedRow={revealed && challenge.answer === `r${bin.row}`} onPlace={place} />
+      </Fragment>)}
       {revealed && <p className={styles.revealNote}>✓ {challenge.answerText}</p>}
       <div className={styles.dock} aria-live="polite">
         {!placed && <span ref={personalBag} role="img" aria-label="شنطتك"
           className={styles.travellerBag} data-frozen={locked || undefined}><Suitcase personal /></span>}
         <div>
           <strong>{placed ? `دخلت شنطتك في ${rowLabel(placed.row)}` : 'شنطتك'}</strong>
-          <small>{placed ? (locked ? null : 'اختَر إجابتك من الخيارات.') : missed
+          <small>{placed ? (locked ? null : onAnswer ? 'اضغط «التالي».' : 'اختَر إجابتك من الخيارات.') : missed
             ? 'تحتاج خانتين فاضيتين جنب بعض.' : 'تحتاج خانتين جنب بعض.'}</small>
         </div>
       </div>

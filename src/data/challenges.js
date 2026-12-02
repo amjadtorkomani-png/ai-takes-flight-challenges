@@ -29,6 +29,10 @@ export const CHAPTERS = [
  *  data        بيانات خاصة بالمحاكاة (يستخدمها Stage.jsx)
  *  reference   رابط الدرس المرجعي في Brilliant
  *  durationSec وقت السؤال بالثواني في المسابقة (30 افتراضي، تحدي 1 = 45 لأن فيه سحب)
+ *  learn       (اختياري) تعديلات للوضع الفردي /learn بس — تغلب على القيم فوق، والمسابقة ما تتأثر:
+ *                intro      صفحة قبل التحدي: [سطور]
+ *                answerBy   'stage' = الحل من المحاكاة نفسها (بدون اختيارات) ← زر «التالي»
+ *                prompt / question / feedback / data  ← بدل القيم الأصلية
  */
 export const CHALLENGES = [
   // ───────────────────────── Chapter 02 ─────────────────────────
@@ -66,6 +70,21 @@ export const CHALLENGES = [
       ],
       // ملاحظة للمطوّر: 27 فيها خانة فاضية وحدة فقط (ما تكفي)، 24 فيها خانتين متفرقتين — لازم تتحرك شنطتين عشان يتجمعوا
     },
+    // الوضع الفردي: صفحة قصة قبل التحدي، والحل بالسحب نفسه (بدون اختيارات)، والمقعد في الصف 28
+    learn: {
+      intro: [
+        'دخلت متأخر والكبينة اللي فوق كرسيك مليانة. اسحب الشنط ورتّبها عشان تدخّل شنطتك في أقرب كبينة لك.',
+        'ومقعدك في الصف 28.',
+      ],
+      answerBy: 'stage',
+      prompt: '',
+      question: 'رتّب الشنط وحط شنطتك في أقرب كبينة تدخل فيها.',
+      feedback: {
+        correct: 'صح، بس شنطتك صارت 4 صفوف قدّامك، بعيدة عن عينك.',
+        wrong: '29 مليانة، و27 ما تفضى فيها إلا خانة وحدة مهما رتّبت. أقرب كبينة تدخل فيها هي 24 بعد تحريك شنطتين.',
+      },
+      data: { seatRow: 28 },
+    },
     reference: 'https://brilliant.org/courses/logic-deduction/',
   },
   {
@@ -94,6 +113,11 @@ export const CHALLENGES = [
       crew: 4,
       // تسلسل المشهد (أنيميشن): الأنوار تطفي ← كبينة 24 تنفتح ← تتقفل بهدوء
       sequence: ['lightsOff', 'binOpens', 'binCloses'],
+    },
+    // الوضع الفردي: الوصف ينزل ويصير جزء من السؤال
+    learn: {
+      prompt: '',
+      question: 'الطيارة صارت هادية والأنوار مطفية، وانفتحت الكبينة رقم 24. تتوقع اللي فتحها صاحب الشنطة، ولا شخص ثاني؟',
     },
     reference: 'https://brilliant.org/courses/how-llms-work/',
   },
@@ -252,3 +276,15 @@ export const CHALLENGES = [
 export const getChallenge = (id) => CHALLENGES.find((c) => c.id === Number(id));
 export const DEFAULT_DURATION_SEC = 30;
 export const getChapter = (id) => CHAPTERS.find((c) => c.id === id);
+
+/** نسخة التحدي للوضع الفردي: تدمج learn فوق القيم الأصلية */
+export function forLearn(c) {
+  if (!c.learn) return c;
+  const { learn, ...base } = c;
+  return {
+    ...base,
+    ...learn,
+    data: { ...base.data, ...learn.data },
+    feedback: { ...base.feedback, ...learn.feedback },
+  };
+}

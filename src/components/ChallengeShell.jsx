@@ -14,6 +14,9 @@
 //    onSelect    (optionId) => void — تنستدعى مرة وحدة لما يضغط «أرسل الإجابة»
 //    showPoints  false = بدون نقاط في الكشف (الوضع التعليمي /learn). بدون endsAt = بدون تايمر
 //
+//  challenge.answerBy === 'stage' (الوضع الفردي، تحدي 1): بدون اختيارات — المحاكاة ترسل onAnswer(optionId)
+//    لما يحط شنطته، ويطلع زر «التالي» يرسل الإجابة.
+//
 //  القواعد: يختار ← يقدر يغيّر اختياره ← «أرسل الإجابة» (مرة وحدة، وبعدها يتقفل).
 //  لو خلص الوقت قبل ما يرسل ← ما تنحسب. الجواب الصح ما يظهر إلا في reveal.
 // ============================================================
@@ -29,7 +32,7 @@ import styles from './ChallengeShell.module.css';
 
 export default function ChallengeShell({ challenge, index, total, phase, endsAt, selected = null, points = null, showPoints = true, onSelect }) {
   const [timeUp, setTimeUp] = useState(false);
-  const [picked, setPicked] = useState(null); // اختيار مبدئي قبل «أرسل الإجابة»
+  const [picked, setPicked] = useState(null); // اختيار مبدئي قبل «أرسل الإجابة» (أو من المحاكاة)
   const root = useRef(null);
 
   const Stage = stages[challenge.slug];
@@ -37,6 +40,7 @@ export default function ChallengeShell({ challenge, index, total, phase, endsAt,
   const revealed = phase === 'reveal';
   const sent = selected !== null;
   const locked = revealed || timeUp || sent; // ما يقدر يغيّر ولا يرسل
+  const byStage = challenge.answerBy === 'stage';
   const handleEnd = useCallback(() => setTimeUp(true), []);
 
   useGSAP(() => gsap.from(root.current, { y: 16, opacity: 0, duration: 0.4, ease: 'power2.out' }), { scope: root });
@@ -63,28 +67,45 @@ export default function ChallengeShell({ challenge, index, total, phase, endsAt,
       )}
 
       <h1 className={styles.title}>{challenge.title}</h1>
-      <p className={styles.prompt}>{challenge.prompt}</p>
+      {challenge.prompt && <p className={styles.prompt}>{challenge.prompt}</p>}
+      {byStage && <h2 className={styles.question}>{challenge.question}</h2>}
 
       <section className={styles.stage} aria-label="المحاكاة">
         <Suspense fallback={null}>
-          <Stage challenge={challenge} data={challenge.data} locked={locked} revealed={revealed} selected={selected} />
+          <Stage
+            challenge={challenge}
+            data={challenge.data}
+            locked={locked}
+            revealed={revealed}
+            selected={selected}
+            onAnswer={byStage ? (id) => !locked && setPicked(id) : undefined}
+          />
         </Suspense>
       </section>
 
-      <h2 className={styles.question}>{challenge.question}</h2>
-      <Options
-        options={challenge.options}
-        answer={challenge.answer}
-        selected={sent ? selected : picked}
-        sent={sent}
-        revealed={revealed}
-        disabled={locked}
-        onSelect={(id) => !locked && setPicked(id)}
-      />
+      {!byStage && (
+        <>
+          <h2 className={styles.question}>{challenge.question}</h2>
+          <Options
+            options={challenge.options}
+            answer={challenge.answer}
+            selected={sent ? selected : picked}
+            sent={sent}
+            revealed={revealed}
+            disabled={locked}
+            onSelect={(id) => !locked && setPicked(id)}
+          />
+        </>
+      )}
 
-      {!revealed && !sent && !timeUp && (
+      {!revealed && !sent && !timeUp && (!byStage || picked !== null) && (
         <button type="button" className={styles.submit} disabled={picked === null} onClick={submit}>
-          أرسل الإجابة
+          {byStage ? 'التالي' : 'أرسل الإجابة'}
+        </button>
+      )}
+      {byStage && !revealed && !sent && picked === null && (
+        <button type="button" className={styles.skip} onClick={() => onSelect?.('skip')}>
+          ما عرفت؟ شوف الحل
         </button>
       )}
       {!revealed && sent && <p className={styles.status}>✓ وصلت إجابتك، انتظر الكشف</p>}
