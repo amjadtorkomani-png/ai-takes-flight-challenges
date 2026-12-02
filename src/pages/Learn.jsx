@@ -183,8 +183,8 @@ function QuizStep({ name, list, state, update }) {
       <ChallengeShell
         key={challenge.id}
         challenge={challenge}
-        index={CHALLENGES.findIndex((c) => c.id === challenge.id)}
-        total={CHALLENGES.length}
+        index={index} // الترقيم داخل الفصل: «التحدي 1 من 2»
+        total={total}
         phase={answered ? 'reveal' : 'question'}
         endsAt={null}
         selected={selected}
