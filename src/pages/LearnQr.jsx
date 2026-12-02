@@ -3,10 +3,10 @@
 //  كل الفصول معروضة جنب بعض بنفس الصفحة: لكل فصل QR يفتح تحديين الفصل بس (/#/learn/02 …).
 // ============================================================
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
 import QRCode from 'qrcode';
 import { CHALLENGES, CHAPTERS } from '../data/challenges';
 import { Logo } from './GameParts.jsx';
+import ScanPhoneIcon from './ScanPhoneIcon.jsx';
 import styles from './LearnQr.module.css';
 
 const urlFor = (num) => `${window.location.origin}${window.location.pathname}#/learn/${num}`;
@@ -15,8 +15,11 @@ export default function LearnQr() {
   return (
     <main className={styles.page}>
       <header className={styles.top}>
-        <Logo />
-        <p className={styles.cta}>صوّر رمز الفصل وحل تحدياته على جوالك 📱</p>
+        <Logo className={styles.logo} />
+        <p className={styles.cta}>
+          صوّر رمز الفصل وحل تحدياته على جوالك
+          <ScanPhoneIcon className={styles.ctaIcon} />
+        </p>
       </header>
 
       <section className={styles.grid}>
@@ -25,9 +28,6 @@ export default function LearnQr() {
         ))}
       </section>
 
-      <Link className={styles.back} to="/learn">
-        كل التحديات في رابط واحد
-      </Link>
     </main>
   );
 }
