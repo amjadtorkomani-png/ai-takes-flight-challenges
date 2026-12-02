@@ -23,7 +23,7 @@ const LABELS = { passengers: 'راكب', crew: 'مضيفين' };
 
 // رقم الصف يجي من نص القصة في data.js («…كبينة صف 24…»).
 // لو النص ما فيه «صف N» ← null، والمشهد يشتغل بكبائن بدون أرقام وبدون تمييز.
-const rowFrom = (text) => Number(text?.match(/صف\s*(\d+)/)?.[1]) || null;
+const rowFrom = (text) => Number(text?.match(/(?:صف|رقم)\s*(\d+)/)?.[1]) || null;
 
 // 3 صفوف × (3 مقاعد + ممر + 3 مقاعد) — شكل فقط، بدون أشخاص
 const SEATS = Array.from({ length: 21 }, (_, i) => i % 7 !== 3);
@@ -32,7 +32,8 @@ export default function Stage({ challenge, data, locked, revealed }) {
   const root = useRef(null);
   const scene = useRef(null); // التايملاين الحالي (عشان «شوف مرة ثانية»)
 
-  const target = rowFrom(challenge.prompt);
+  // الرقم من data.row أول (ثابت)، وإلا من نص القصة أو السؤال (الوضع الفردي ما فيه قصة)
+  const target = data.row ?? rowFrom(challenge.prompt) ?? rowFrom(challenge.question);
   const bins = target ? [target - 2, target - 1, target, target + 1, target + 2] : [null, null, null, null, null];
 
   useGSAP(
